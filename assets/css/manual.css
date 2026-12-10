@@ -117,6 +117,17 @@ main{padding:0 34px 90px;width:100%;max-width:920px;margin:0 auto}
 .player-foot .link svg{width:14px;height:14px}
 .player-foot .keys{margin-left:auto}
 @media (max-width:600px){.player-foot .keys{display:none}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.chip{flex:none}}
+/* วิดีโอบนจอกว้าง: ขยายเกินคอลัมน์เนื้อหา (920px) ได้จนเต็มคอลัมน์กลาง แต่ไม่สูงเกินจอ → ตัวหนังสือในคลิปอ่านง่ายขึ้น */
+@media (min-width:1181px){#player{--col:calc(100vw - 276px - 220px - 18px)}}
+@media (min-width:861px) and (max-width:1180px){#player{--col:calc(100vw - 262px - 18px)}}
+html.theater #player{--col:calc(100vw - 18px)}
+@media (min-width:861px){
+  #player{--w:max(100%,min(calc(var(--col) - 68px),calc((100vh - 112px) * 16 / 9 + 22px)));width:var(--w);margin-left:calc((100% - var(--w)) / 2);scroll-margin-top:10px}
+  html.theater .layout{grid-template-columns:minmax(0,1fr)}
+  html.theater .sidebar,html.theater .toc{display:none}
+}
+@media (max-width:860px){.player [data-act=wide]{display:none}}
+
 .player:fullscreen{background:#000;padding:0;border:0;border-radius:0;display:flex;flex-direction:column}
 .player:fullscreen .stage{flex:1;aspect-ratio:auto;border-radius:0}
 .player:fullscreen .controls,.player:fullscreen .chips,.player:fullscreen .player-foot{background:#071a38;padding-left:12px;padding-right:12px;color:#d6eaff}

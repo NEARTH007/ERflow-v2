@@ -30,6 +30,7 @@ window.Manual = window.Manual || {};
     prev: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zM9.5 12 18 6v12z"/></svg>',
     next: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM6 6l8.5 6L6 18z"/></svg>',
     cc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 10.2a2.2 2.2 0 1 0 0 3.6M17 10.2a2.2 2.2 0 1 0 0 3.6"/></svg>',
+    wide: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M7 12h10M9.5 9.5 7 12l2.5 2.5M14.5 9.5 17 12l-2.5 2.5"/></svg>',
     fs: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
     voice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
     link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
@@ -188,6 +189,7 @@ window.Manual = window.Manual || {};
         <select class="rate" aria-label="ความเร็ว">${[0.75, 1, 1.25, 1.5, 2].map(r => `<option value="${r}">${r}x</option>`).join('')}</select>
         <button class="txt-btn" data-act="cc" type="button" title="คำบรรยาย (C)"></button>
         <button class="ibtn" data-act="tts" type="button" aria-label="เสียงสังเคราะห์" title="อ่านออกเสียง (V)">${ICON.voice}</button>
+        <button class="ibtn" data-act="wide" type="button" aria-label="ขยายวิดีโอ" aria-pressed="false" title="ขยายวิดีโอให้ใหญ่ขึ้น (T)">${ICON.wide}</button>
         <button class="ibtn" data-act="fs" type="button" aria-label="เต็มจอ" title="เต็มจอ (F)">${ICON.fs}</button>
       </div>
       <nav class="chips" aria-label="ขั้นตอนในคลิป">
@@ -198,7 +200,7 @@ window.Manual = window.Manual || {};
         <label><input type="checkbox" data-act="mine"> เล่นเฉพาะขั้นของบทบาทฉัน</label>
         <button class="link" type="button" data-act="copy">${ICON.link} คัดลอกลิงก์ช่วงนี้</button>
         <button class="link" type="button" data-act="vtt">${ICON.dl} คำบรรยาย .vtt</button>
-        <span class="keys">คีย์ลัด: Space ← → , . C V F 1–9</span>
+        <span class="keys">คีย์ลัด: Space ← → , . V T F 1–9</span>
       </div>`;
     const q = s => root.querySelector(s);
     const stage = q('.stage'), cv = q('canvas'), track = q('.track');
@@ -504,6 +506,7 @@ window.Manual = window.Manual || {};
         P.tts = !P.tts; store.set('tts', P.tts); syncButtons(); speak();
         toast(P.tts ? 'เปิดเสียงสังเคราะห์ (ใช้เฉพาะขั้นที่ไม่มีไฟล์เสียง)' : 'ปิดเสียงสังเคราะห์');
       }
+      else if (a === 'wide') setWide(!document.documentElement.classList.contains('theater'), true);
       else if (a === 'fs') document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen && root.requestFullscreen().catch(() => {});
       else if (a === 'copy') copyLink();
       else if (a === 'vtt') downloadVTT();
@@ -544,8 +547,19 @@ window.Manual = window.Manual || {};
       else if (k === 'c' && !vid) q('[data-act=cc]').click();
       else if (k === 'v') q('[data-act=tts]').click();
       else if (k === 'f') q('[data-act=fs]').click();
+      else if (k === 't') q('[data-act=wide]').click();
       else if (/^[1-9]$/.test(k)) stepTo(+k - 1);
     });
+
+    /* ---------- โหมดขยายวิดีโอ: ซ่อนเมนูซ้ายและสารบัญขวา ให้วิดีโอกว้างเต็มหน้าจอ (จำค่าไว้) ---------- */
+    function setWide(on, byUser) {
+      document.documentElement.classList.toggle('theater', on);
+      const b = q('[data-act=wide]'); b.setAttribute('aria-pressed', String(on));
+      b.title = on ? 'กลับขนาดปกติ (T)' : 'ขยายวิดีโอให้ใหญ่ขึ้น (T)';
+      if (byUser) { store.set('theater', on); requestAnimationFrame(() => root.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' })); }
+    }
+    if (vid) setWide(store.get('theater', false));
+    else q('[data-act=wide]').hidden = true;
 
     /* ---------- DEEP LINK  #t=1:26 ---------- */
     function readHash() {
