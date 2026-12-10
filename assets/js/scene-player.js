@@ -228,28 +228,49 @@ window.Manual = window.Manual || {};
       vid.addEventListener('error', () => { if (P.playing) recover(); });
     }
     /* วิดีโอค้าง (ข้อมูลไม่มา) หรือโหลดผิดพลาด → โหลดวิดีโอใหม่ที่ตำแหน่งเดิมแล้วเล่นต่อ */
-    let watch = 0, retries = 0, reloading = false;
+    let watch = 0, retries = 0, reloading = false, blobUrl = null, blobLoading = false;
     function armWatch() {
       if (!vid) return;
       clearTimeout(watch);
       const t0 = vid.currentTime;
       watch = setTimeout(() => { if (P.playing && Math.abs(vid.currentTime - t0) < .2) recover(); }, 6000);
     }
-    function recover() {
-      clearTimeout(watch);
-      if (retries >= 2) { reloading = false; P.playing = false; syncButtons(); return toast('เล่นวิดีโอไม่ได้ ลองรีเฟรชหน้า (F5)'); }
-      retries++;
-      const t = P.t, src = url(scene.video.src);
-      toast('กำลังโหลดวิดีโอใหม่…');
+    const FAIL_MSG = 'เล่นวิดีโอไม่ได้ ลองรีเฟรชหน้า (F5) ถ้ายังไม่ได้ ให้ปิดโปรแกรมดาวน์โหลด เช่น IDM สำหรับเว็บนี้';
+    function setSource(src, t) {   // เปลี่ยนไฟล์วิดีโอแล้วกลับไปตำแหน่งเดิม เล่นต่อถ้ากำลังเล่น
       reloading = true;   // เปลี่ยน src แล้ววิดีโอจะยิง pause เอง ไม่ใช่ผู้ใช้กดหยุด
       vid.addEventListener('loadedmetadata', () => {
         reloading = false;
         vid.currentTime = t; vid.playbackRate = P.rate;
         if (P.playing) { vid.play().catch(() => {}); armWatch(); }
       }, { once: true });
-      vid.src = src + (src.includes('?') ? '&' : '?') + 'r=' + Date.now();   // คำขอใหม่ ไม่รอคำขอเดิมที่ค้าง
-      vid.load();
+      vid.src = src; vid.load();
+    }
+    function recover() {
+      clearTimeout(watch);
+      // ล้มเหลวซ้ำ (มักเกิดจากโปรแกรมดาวน์โหลดอย่าง IDM ดักคำขอวิดีโอ) → โหลดทั้งไฟล์มาเล่นในเครื่อง
+      if (retries >= 1 && !blobUrl) return loadWhole();
+      if (retries >= 2) { reloading = false; P.playing = false; syncButtons(); return toast(FAIL_MSG); }
+      retries++;
+      toast('กำลังโหลดวิดีโอใหม่…');
+      const src = url(scene.video.src);
+      setSource(blobUrl || src + (src.includes('?') ? '&' : '?') + 'r=' + Date.now(), P.t);   // คำขอใหม่ ไม่รอคำขอเดิมที่ค้าง
       watch = setTimeout(() => { if (reloading) recover(); }, 8000);   // โหลดใหม่แล้วยังไม่มา → ลองอีกครั้ง
+    }
+    async function loadWhole() {
+      if (blobLoading) return;
+      blobLoading = true; reloading = true; retries = 1;
+      const t = P.t;
+      toast('กำลังโหลดวิดีโอทั้งไฟล์ รอสักครู่…');
+      try {
+        const r = await fetch(url(scene.video.src));
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        blobUrl = URL.createObjectURL(await r.blob());
+      } catch {
+        blobLoading = false; reloading = false; P.playing = false; syncButtons();
+        return toast(FAIL_MSG);
+      }
+      blobLoading = false;
+      setSource(blobUrl, t);
     }
 
     /* ---------- ขนาด canvas ---------- */

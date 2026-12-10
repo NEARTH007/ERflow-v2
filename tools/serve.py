@@ -13,9 +13,6 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RANGE_RE = re.compile(r"bytes=(\d*)-(\d*)$")
-# ส่งครั้งละไม่เกิน 2 MB เมื่อเบราว์เซอร์ขอแบบ "ถึงท้ายไฟล์" (bytes=N-)
-# ถ้าส่งทั้งไฟล์ เบราว์เซอร์จะค้างการเชื่อมต่อไว้ตอนหยุดวิดีโอ และคำขอใหม่อาจรอจนวิดีโอไม่เล่น
-CHUNK = 2 * 1024 * 1024
 
 
 class RangeHandler(SimpleHTTPRequestHandler):
@@ -30,7 +27,7 @@ class RangeHandler(SimpleHTTPRequestHandler):
             return super().send_head()
         if m.group(1):
             start = int(m.group(1))
-            end = int(m.group(2)) if m.group(2) else start + CHUNK - 1
+            end = int(m.group(2)) if m.group(2) else size - 1
         else:  # bytes=-N  (N ไบต์สุดท้าย)
             start = max(0, size - int(m.group(2)))
             end = size - 1
