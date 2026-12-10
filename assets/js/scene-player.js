@@ -225,11 +225,13 @@ window.Manual = window.Manual || {};
       vid.addEventListener('ended', () => pause());
       // ให้สถานะปุ่มตามวิดีโอจริงเสมอ: ถ้าเบราว์เซอร์หยุดวิดีโอเอง (แท็บพื้นหลัง ปุ่มสื่อของเครื่อง ฯลฯ) ปุ่มต้องกลับเป็น "เล่น"
       vid.addEventListener('pause', () => { if (P.playing && !vid.seeking && !reloading) { P.playing = false; syncButtons(); } });
-      vid.addEventListener('playing', () => { clearTimeout(watch); retries = 0; if (!P.playing) { P.playing = true; syncButtons(); } });
-      vid.addEventListener('error', () => { if (P.playing) recover(); });
+      vid.addEventListener('playing', () => { clearTimeout(watch); if (!P.playing) { P.playing = true; syncButtons(); } });
+      vid.addEventListener('error', () => { if (P.playing) recover(true); });
     }
-    /* วิดีโอค้าง (ข้อมูลไม่มา) หรือโหลดผิดพลาด → โหลดวิดีโอใหม่ที่ตำแหน่งเดิมแล้วเล่นต่อ */
-    let watch = 0, retries = 0, reloading = false, blobUrl = null, blobLoading = false;
+    /* วิดีโอค้าง (ข้อมูลไม่มา) หรือโหลดผิดพลาด → โหลดวิดีโอใหม่ที่ตำแหน่งเดิมแล้วเล่นต่อ
+       จำกัดจำนวนครั้งต่อการเปิดหน้า ห้ามวนโหลดซ้ำ: ทุก URL ใหม่ที่ขอไป โปรแกรมอย่าง IDM จะดักแล้วเด้งหน้าต่างดาวน์โหลดขึ้นมา 1 ครั้ง
+       ลำดับ: ค้างเฉย ๆ → ขอไฟล์ใหม่ 1 ครั้ง · error หรือยังไม่หาย → โหลดทั้งไฟล์มาเล่นในเครื่อง 1 ครั้ง · ยังไม่ได้ → แจ้งผู้ใช้แล้วหยุด */
+    let watch = 0, reloading = false, netReloaded = false, blobUrl = null, blobState = '', blobResets = 0;
     function armWatch() {
       if (!vid) return;
       clearTimeout(watch);
@@ -246,20 +248,24 @@ window.Manual = window.Manual || {};
       }, { once: true });
       vid.src = src; vid.load();
     }
-    function recover() {
+    function giveUp() { clearTimeout(watch); reloading = false; P.playing = false; syncButtons(); toast(FAIL_MSG); }
+    function recover(isError) {
       clearTimeout(watch);
-      // ล้มเหลวซ้ำ (มักเกิดจากโปรแกรมดาวน์โหลดอย่าง IDM ดักคำขอวิดีโอ) → โหลดทั้งไฟล์มาเล่นในเครื่อง
-      if (retries >= 1 && !blobUrl) return loadWhole();
-      if (retries >= 2) { reloading = false; P.playing = false; syncButtons(); return toast(FAIL_MSG); }
-      retries++;
+      if (blobUrl) {   // เล่นจากไฟล์ในเครื่องอยู่แล้ว ไม่ต้องขอจากเน็ตอีก
+        if (++blobResets > 2) return giveUp();
+        return setSource(blobUrl, P.t);
+      }
+      if (blobState === 'failed') return giveUp();
+      if (isError || netReloaded) return loadWhole();
+      netReloaded = true;
       toast('กำลังโหลดวิดีโอใหม่…');
       const src = url(scene.video.src);
-      setSource(blobUrl || src + (src.includes('?') ? '&' : '?') + 'r=' + Date.now(), P.t);   // คำขอใหม่ ไม่รอคำขอเดิมที่ค้าง
-      watch = setTimeout(() => { if (reloading) recover(); }, 8000);   // โหลดใหม่แล้วยังไม่มา → ลองอีกครั้ง
+      setSource(src + (src.includes('?') ? '&' : '?') + 'r=' + Date.now(), P.t);   // คำขอใหม่ ไม่รอคำขอเดิมที่ค้าง
+      watch = setTimeout(() => { if (reloading) recover(); }, 8000);   // โหลดใหม่แล้วยังไม่มา → โหลดทั้งไฟล์
     }
-    async function loadWhole() {
-      if (blobLoading) return;
-      blobLoading = true; reloading = true; retries = 1;
+    async function loadWhole() {   // โหลดทั้งไฟล์ครั้งเดียว แล้วเล่นจาก blob: (ไม่มีคำขอเน็ตให้ใครดักอีก)
+      if (blobState) return;
+      blobState = 'loading'; reloading = true;
       const t = P.t;
       toast('กำลังโหลดวิดีโอทั้งไฟล์ รอสักครู่…');
       try {
@@ -267,10 +273,10 @@ window.Manual = window.Manual || {};
         if (!r.ok) throw new Error('HTTP ' + r.status);
         blobUrl = URL.createObjectURL(await r.blob());
       } catch {
-        blobLoading = false; reloading = false; P.playing = false; syncButtons();
-        return toast(FAIL_MSG);
+        blobState = 'failed';
+        return giveUp();
       }
-      blobLoading = false;
+      blobState = 'done';
       setSource(blobUrl, t);
     }
 
@@ -460,7 +466,7 @@ window.Manual = window.Manual || {};
       if (P.t >= TOTAL - .05 || (vid && vid.ended)) P.t = 0;
       P.playing = true;
       if (vid) {
-        if (vid.error) recover();
+        if (vid.error) recover(true);
         else {
           vid.currentTime = P.t; vid.playbackRate = P.rate;
           vid.play().catch(err => {
