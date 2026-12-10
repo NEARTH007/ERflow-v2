@@ -216,7 +216,11 @@ window.Manual = window.Manual || {};
     let vid = null;
     if (scene.video && scene.video.current && scene.video.src) {
       vid = document.createElement('video'); vid.className = 'scene-video'; vid.src = url(scene.video.src); vid.playsInline = true; vid.preload = 'metadata';
-      stage.insertBefore(vid, cv); cv.hidden = true; q('[data-act=tts]').hidden = true;
+      if (scene.video.poster) vid.poster = url(scene.video.poster);
+      stage.insertBefore(vid, cv); cv.hidden = true;
+      // วิดีโอมีคำบรรยายฝังในภาพอยู่แล้ว → ปิดคำบรรยายซ้อน · ปุ่มเสียงใช้เปิด/ปิดเสียงวิดีโอแทนเสียงสังเคราะห์
+      P.captions = false; q('[data-act=cc]').hidden = true;
+      const vb = q('[data-act=tts]'); vb.setAttribute('aria-label', 'เปิด/ปิดเสียง'); vb.title = 'เปิด/ปิดเสียง (V)';
       vid.addEventListener('ended', () => pause());
     }
 
@@ -399,7 +403,7 @@ window.Manual = window.Manual || {};
       const tb = q('[data-act=toggle]'); tb.innerHTML = P.playing ? ICON.pause : ICON.play; tb.setAttribute('aria-label', P.playing ? 'หยุดชั่วคราว' : 'เล่น');
       root.classList.toggle('no-cc', !P.captions);
       const cc = q('[data-act=cc]'); cc.innerHTML = ICON.cc + (P.captions ? ' คำบรรยาย เปิด' : ' คำบรรยาย ปิด'); cc.setAttribute('aria-pressed', String(P.captions));
-      q('[data-act=tts]').setAttribute('aria-pressed', String(P.tts));
+      q('[data-act=tts]').setAttribute('aria-pressed', String(vid ? !vid.muted : P.tts));
       q('[data-act=mine]').checked = P.mineOnly;
     }
     function play() {
@@ -434,6 +438,7 @@ window.Manual = window.Manual || {};
       else if (a === 'next') stepBy(1);
       else if (a === 'cc') { P.captions = !P.captions; store.set('cc', P.captions); syncButtons(); }
       else if (a === 'tts') {
+        if (vid) { vid.muted = !vid.muted; syncButtons(); return toast(vid.muted ? 'ปิดเสียงวิดีโอ' : 'เปิดเสียงวิดีโอ'); }
         if (!('speechSynthesis' in window)) return toast('เบราว์เซอร์นี้ไม่รองรับเสียงสังเคราะห์');
         P.tts = !P.tts; store.set('tts', P.tts); syncButtons(); speak();
         toast(P.tts ? 'เปิดเสียงสังเคราะห์ (ใช้เฉพาะขั้นที่ไม่มีไฟล์เสียง)' : 'ปิดเสียงสังเคราะห์');
@@ -475,8 +480,8 @@ window.Manual = window.Manual || {};
       else if (k === 'arrowleft' && e.target !== track) seek(P.t - 5);
       else if (k === '.') stepBy(1);
       else if (k === ',') stepBy(-1);
-      else if (k === 'c') q('[data-act=cc]').click();
-      else if (k === 'v' && !vid) q('[data-act=tts]').click();
+      else if (k === 'c' && !vid) q('[data-act=cc]').click();
+      else if (k === 'v') q('[data-act=tts]').click();
       else if (k === 'f') q('[data-act=fs]').click();
       else if (/^[1-9]$/.test(k)) stepTo(+k - 1);
     });

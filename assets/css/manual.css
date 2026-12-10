@@ -1959,3 +1959,10 @@ details.faq>p{margin:0;padding:12px 16px 14px 50px;color:#3b5372}
 .ecg-line .t2{stroke-opacity:.55;stroke-width:1.8}
 .ecg-line .t1{stroke-width:2.1;filter:drop-shadow(0 0 3px rgba(120,220,255,.7))}
 .ecg-line .hd{r:2.8}
+
+/* ERflow v2: บทบาท 4 แบบตามวิดีโอ (ทั้งหมด · คัดกรอง · แพทย์ · พยาบาล ER) */
+.role-cards{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px}
+
+@media(max-width:720px){.role-cards{grid-template-columns:1fr}}
+.rp-main{grid-template-columns:repeat(4,1fr)}
+.role-art-er_nurse_triage{background-image:radial-gradient(ellipse at 70% 15%,rgba(255,255,255,.65),transparent 35%),linear-gradient(145deg,#fde7d3,#f6eef8 62%,#e7d3f0)}

@@ -119,7 +119,13 @@ window.Manual = window.Manual || {};
     quality: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="6" y="11" width="3" height="6" rx="1"/><rect x="11" y="7" width="3" height="10" rx="1"/><rect x="16" y="13" width="3" height="4" rx="1"/></svg>',
     admin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>',
   };
+  // หมวดตาม 4 ช่วงงานของ ER Paperless ใช้ไอคอนชุดเดิม
+  M.GROUP_SVG.triage = M.GROUP_SVG.patient;
+  M.GROUP_SVG.doctor = M.GROUP_SVG.assessment;
+  M.GROUP_SVG.nurse = M.GROUP_SVG.treatment;
   M.GROUP_ICON = M.GROUP_SVG;
+  /** รูปประจำบทบาท (ใช้ทั้งเมนูข้างและหน้าแรก) */
+  M.ROLE_IMG = { er_nurse: 'assets/images/roles/er_nurse.png', er_doctor: 'assets/images/roles/er_doctor.png', er_nurse_triage: 'assets/images/roles/er_nurse_triage.jpg' };
   M.shell = function ({ currentId } = {}) {
     Role.init();
     const side = $('#sidebar');
@@ -128,8 +134,7 @@ window.Manual = window.Manual || {};
       <a class="side-home${currentId ? '' : ' is-on'}" href="index.html"${currentId ? '' : ' aria-current="page"'}><span class="sh-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.6 12 3.8l8.5 6.8V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></span><span>หน้าแรก</span><small>ภาพรวมคู่มือ</small></a>
       <button class="side-btn" id="openSearch" type="button"><span aria-hidden="true">⌕</span> ค้นหาในคู่มือ</button>
       <div class="role-pick" role="group" aria-label="แสดงสำหรับบทบาท"><span class="rp-label">แสดงสำหรับ</span>
-        <div class="rp-main">${M.ROLES.filter(r => !r.parent).map(r => `<button type="button" class="rp-btn" data-role="${r.id}" aria-pressed="false">${r.id === 'all' ? '<span class="rp-av rp-all"><img src="assets/images/roles/er_nurse.png" alt=""><img src="assets/images/roles/er_doctor.png" alt=""></span>' : `<span class="rp-av"><img src="assets/images/roles/${r.id}.png" alt=""></span>`}<span>${esc(r.id === 'all' ? 'ทั้งหมด' : r.name.replace(' ER', ''))}</span></button>`).join('')}</div>
-        <div class="rp-sub" hidden>${M.ROLES.filter(r => r.parent === 'er_nurse').map(r => `<button type="button" class="rp-chip" data-role="${r.id}" aria-pressed="false">${esc(r.name.replace('พยาบาล', '').trim() || r.name)}</button>`).join('')}</div>
+        <div class="rp-main">${M.ROLES.filter(r => !r.parent).map(r => `<button type="button" class="rp-btn" data-role="${r.id}" aria-pressed="false">${r.id === 'all' ? '<span class="rp-av rp-all"><img src="assets/images/roles/er_nurse.png" alt=""><img src="assets/images/roles/er_doctor.png" alt=""></span>' : `<span class="rp-av"><img src="${M.ROLE_IMG[r.id] || `assets/images/roles/${r.id}.png`}" alt=""></span>`}<span>${esc(r.short || r.name)}</span></button>`).join('')}</div>
       </div>
       <div class="nav-prog"><div class="np-row"><span>เนื้อหาพร้อมใช้</span><b>${(M.READY || []).length}/${M.CHAPTERS.length} บท</b></div><span class="np-bar"><i style="width:${Math.round((M.READY || []).length / M.CHAPTERS.length * 100)}%"></i></span></div>
       <div class="nav-count" id="navCount" aria-live="polite"></div>
@@ -180,7 +185,7 @@ window.Manual = window.Manual || {};
     // ค้นหา
     document.body.insertAdjacentHTML('beforeend', `
       <dialog id="search" class="search-box" aria-label="ค้นหา">
-        <input id="q" type="search" placeholder="พิมพ์เพื่อค้นหา เช่น คัดแยก, visit, Workbench" autocomplete="off" aria-controls="results">
+        <input id="q" type="search" placeholder="พิมพ์เพื่อค้นหา เช่น คัดกรอง, ESI, Standing Order" autocomplete="off" aria-controls="results">
         <ul id="results" role="listbox"></ul>
         <div class="search-foot"><span>↑↓ เลือก</span><span>Enter ไป</span><span>Esc ปิด</span>
           <label><input type="checkbox" id="qAll"> รวมของบทบาทอื่น</label></div>

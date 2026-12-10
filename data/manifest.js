@@ -1,64 +1,50 @@
-/* สารบัญคู่มือ HOSxP ห้องฉุกเฉิน (ER) — โครงเริ่มต้น รอรายละเอียดจากหน้างาน */
+/* สารบัญคู่มือ ER Paperless · HOSxP Plus V5 — จัดตามวิดีโอสาธิต 4 คลิป */
 window.Manual = window.Manual || {};
 
 Manual.GROUPS = [
   { id: 'start', title: 'เริ่มต้นใช้งาน' },
-  { id: 'patient', title: 'รับผู้ป่วยและคัดแยก' },
-  { id: 'assessment', title: 'ประเมินและบันทึกข้อมูล' },
-  { id: 'treatment', title: 'การรักษาและการตรวจ' },
-  { id: 'disposition', title: 'ส่งต่อและจำหน่าย' },
-  { id: 'quality', title: 'รายงานและคุณภาพ' },
-  { id: 'admin', title: 'ผู้ดูแลระบบ' },
+  { id: 'triage', title: 'ช่วงที่ 1 · คัดกรอง' },
+  { id: 'doctor', title: 'ช่วงที่ 2 · แพทย์ตรวจและสั่งการรักษา' },
+  { id: 'nurse', title: 'ช่วงที่ 3–4 · พยาบาล ER และออกจาก ER' },
 ];
 
 Manual.CHAPTERS = [
-  { id: 'er-overview', num: 1, group: 'start', roles: ['all'], title: 'ภาพรวมระบบห้องฉุกเฉิน (ER)', summary: 'รู้จักเมนู บทบาท และเส้นทางการใช้งานในคู่มือ' },
-  { id: 'glossary', num: 2, group: 'start', roles: ['all'], title: 'อภิธานศัพท์ ER', summary: 'คำย่อและคำที่พบในหน้าจอห้องฉุกเฉิน' },
-  { id: 'patient-arrival', num: 10, group: 'patient', roles: ['registration', 'er_nurse'], title: 'รับผู้ป่วยและลงทะเบียน ER', summary: 'เริ่มรายการผู้ป่วย ตรวจสอบข้อมูล และส่งเข้าคิว' },
-  { id: 'triage', num: 11, group: 'patient', roles: ['er_nurse_triage', 'er_doctor'], title: 'คัดแยกผู้ป่วย (Triage)', summary: 'บันทึกข้อมูลคัดแยกตามแนวทางของหน่วยงาน' },
-  { id: 'fast-track', num: 12, group: 'patient', roles: ['er_nurse', 'er_doctor', 'er_head'], title: 'เส้นทางเร่งด่วนและ Fast Track', summary: 'โครงหัวข้อสำหรับเส้นทางเร่งด่วนของโรงพยาบาล' },
-  { id: 'nurse-assessment', num: 20, group: 'assessment', roles: ['er_nurse_screening'], title: 'บันทึกการประเมินทางการพยาบาล', summary: 'ข้อมูลคัดกรอง สัญญาณชีพ และบันทึกการพยาบาล' },
-  { id: 'doctor-assessment', num: 21, group: 'assessment', roles: ['er_doctor'], title: 'ประเมินและบันทึกแพทย์', summary: 'แบบบันทึกอาการ การประเมิน และแผนดูแล' },
-  { id: 'er-workbench', num: 22, group: 'assessment', roles: ['er_nurse', 'er_doctor', 'er_head'], title: 'หน้าจอบันทึกข้อมูลห้องฉุกเฉิน (ER Workbench)', summary: 'ภาพรวมหน้าจอทำงานและข้อมูลที่บันทึกใน visit' },
-  { id: 'orders', num: 30, group: 'treatment', roles: ['er_doctor', 'er_nurse'], title: 'คำสั่งการรักษาและหัตถการ', summary: 'โครงคู่มือการบันทึกคำสั่งและติดตามสถานะ' },
-  { id: 'lab-orders', num: 31, group: 'treatment', roles: ['er_doctor', 'er_nurse', 'lab_staff'], title: 'ส่งตรวจทางห้องปฏิบัติการ', summary: 'บันทึกคำสั่งและติดตามผลตรวจที่เกี่ยวข้อง' },
-  { id: 'imaging-orders', num: 32, group: 'treatment', roles: ['er_doctor', 'er_nurse'], title: 'ส่งตรวจรังสีและติดตามผล', summary: 'โครงหัวข้อการสั่งตรวจและดูผล' },
-  { id: 'medication', num: 33, group: 'treatment', roles: ['er_doctor', 'er_nurse'], title: 'บันทึกยาและการให้ยา', summary: 'ขั้นตอนในระบบ รอรายละเอียดตาม workflow จริง' },
-  { id: 'reevaluation', num: 34, group: 'treatment', roles: ['er_nurse', 'er_doctor'], title: 'ติดตามอาการและประเมินซ้ำ', summary: 'บันทึกข้อมูลต่อเนื่องระหว่างอยู่ห้องฉุกเฉิน' },
-  { id: 'admission', num: 40, group: 'disposition', roles: ['er_doctor', 'er_nurse', 'registration'], title: 'รับไว้รักษาในโรงพยาบาล', summary: 'การบันทึกแผนรับไว้และส่งต่อข้อมูล' },
-  { id: 'referral', num: 41, group: 'disposition', roles: ['er_doctor', 'er_nurse', 'er_head'], title: 'ส่งต่อผู้ป่วย', summary: 'เตรียมข้อมูลและบันทึกการส่งต่อ' },
-  { id: 'discharge', num: 42, group: 'disposition', roles: ['er_doctor', 'er_nurse', 'registration'], title: 'จำหน่ายผู้ป่วยจาก ER', summary: 'บันทึกผลการดูแลและปิด visit ตามขั้นตอนหน่วยงาน' },
-  { id: 'reports', num: 50, group: 'quality', roles: ['er_head', 'admin'], title: 'รายงานและสถิติห้องฉุกเฉิน', summary: 'โครงรายงาน รอระบุชื่อรายงานและตัวชี้วัดจริง' },
-  { id: 'setup', num: 60, group: 'admin', roles: ['admin'], title: 'ตั้งค่าและสิทธิ์ผู้ใช้ ER', summary: 'โครงคู่มือสำหรับผู้ดูแลระบบ' },
+  { id: 'er-overview', num: 1, group: 'start', roles: ['all'], title: 'ภาพรวม ER Paperless · 4 ช่วงงาน ระบบเดียว', summary: 'คัดกรอง → แพทย์ → พยาบาล ER → ออกจาก ER ข้อมูลไหลต่อโดยไม่ต้องเขียนซ้ำ' },
+  { id: 'triage-queue', num: 10, group: 'triage', roles: ['er_nurse_triage'], hasClip: true, title: 'คิวคัดกรอง: เปิดคิว → คัดกรอง → ส่งตรวจ', summary: 'ดูคิว ตรวจทานข้อมูลลงทะเบียน วัดสัญญาณชีพ ให้ระดับ ESI แล้วส่งเข้าคิวแพทย์' },
+  { id: 'triage', num: 11, group: 'triage', roles: ['er_nurse_triage'], hasClip: true, title: 'คัดกรองผู้ป่วย 3 ราย ไม่มีกระดาษสักแผ่น', summary: 'อ่านบัตร เล่าอาการให้ AI เติมฟอร์ม Fast track ระดับ ESI และส่งตรวจ' },
+  { id: 'doctor', num: 20, group: 'doctor', roles: ['er_doctor'], hasClip: true, title: 'แพทย์ ER: ตรวจ สั่ง วินิจฉัย ในหน้าเดียว', summary: 'สรุปเคส ประวัติและตรวจร่างกาย สั่งการรักษาด้วย Standing Order และวินิจฉัยด้วย AI' },
+  { id: 'er-nurse', num: 30, group: 'nurse', roles: ['er_nurse'], hasClip: true, title: 'พยาบาล ER: รับคำสั่ง ให้ยา สังเกตอาการ ส่งต่อ', summary: 'รับคำสั่งแพทย์ บันทึกการให้ยา ติดตามรอบสังเกตอาการ และส่งต่อแบบ SBAR' },
 ];
 
 Manual.PHASES = [
-  { id: 1, title: 'คัดกรอง', en: 'TRIAGE', desc: 'รับผู้ป่วยเข้าระบบและจัดลำดับความเร่งด่วน' },
-  { id: 2, title: 'ตรวจรักษา', en: 'TREATMENT', desc: 'ประเมิน สั่งการรักษา และติดตามอาการ' },
-  { id: 3, title: 'หลังการตรวจ', en: 'DISCHARGE', desc: 'สรุปผล รับไว้ ส่งต่อ หรือจำหน่าย' },
+  { id: 1, title: 'คัดกรอง', en: 'TRIAGE', desc: 'อ่านบัตร คัดกรอง ให้ระดับ ESI และส่งตรวจ' },
+  { id: 2, title: 'ตรวจรักษา', en: 'TREATMENT', desc: 'แพทย์ตรวจ สั่งการรักษา พยาบาลทำตามคำสั่งและสังเกตอาการ' },
+  { id: 3, title: 'หลังการตรวจ', en: 'DISCHARGE', desc: 'Admit · Refer · กลับบ้าน ส่งต่อแบบ SBAR' },
 ];
+/** เส้นทางผู้ป่วยบนหน้าแรก — t = เวลาในคลิปที่จะเปิดไป, img = รูปการ์ด */
 Manual.JOURNEY = [
-  { title: 'รับผู้ป่วย', desc: 'ค้นหาหรือเริ่ม visit ใน ER', chapter: 'patient-arrival', phase: 1 },
-  { title: 'คัดแยก', desc: 'บันทึกข้อมูลตามแนวทางหน่วยงาน', chapter: 'triage', phase: 1 },
-  { title: 'ประเมิน', desc: 'บันทึกข้อมูลพยาบาลและแพทย์', chapter: 'nurse-assessment', phase: 2 },
-  { title: 'บันทึกใน Workbench', desc: 'ติดตามข้อมูลในหน้าทำงาน ER', chapter: 'er-workbench', phase: 2 },
-  { title: 'ตรวจและรักษา', desc: 'คำสั่งตรวจและการรักษา', chapter: 'orders', phase: 2 },
-  { title: 'ติดตามอาการ', desc: 'ประเมินซ้ำและบันทึกผล', chapter: 'reevaluation', phase: 2 },
-  { title: 'สรุปผลการดูแล', desc: 'รับไว้ ส่งต่อ หรือจำหน่าย', chapter: 'discharge', phase: 3 },
+  { title: 'คิวคัดกรอง', desc: 'ดูคิวและเปิดคัดกรอง', chapter: 'triage-queue', phase: 1, img: 'assets/images/journey/thumb/patient-arrival.png' },
+  { title: 'คัดกรองและ ESI', desc: 'อ่านบัตร เล่าอาการ Fast track', chapter: 'triage', phase: 1, img: 'assets/images/journey/thumb/triage-patient.png' },
+  { title: 'แพทย์ตรวจ', desc: 'สรุปเคส ประวัติ ตรวจร่างกาย', chapter: 'doctor', phase: 2, img: 'assets/images/journey/thumb/patient-assessment.png' },
+  { title: 'สั่งการรักษา', desc: 'Standing Order ตามโรค', chapter: 'doctor', t: '2:08', phase: 2, img: 'assets/images/journey/thumb/er-treatment.png' },
+  { title: 'รับคำสั่งและให้ยา', desc: 'รับคำสั่ง บันทึกการให้ยา', chapter: 'er-nurse', phase: 2, img: 'assets/images/journey/thumb/er-workbench.png' },
+  { title: 'สังเกตอาการ', desc: 'รอบ V/S และกิจกรรมพยาบาล', chapter: 'er-nurse', t: '2:01', phase: 2, img: 'assets/images/journey/thumb/patient-reevaluation.png' },
+  { title: 'ส่งต่อ/จำหน่าย', desc: 'Admit · Refer · กลับบ้าน (SBAR)', chapter: 'er-nurse', t: '2:49', phase: 3, img: 'assets/images/journey/thumb/care-summary.png' },
 ];
 
-/** บทที่มีเนื้อหาแล้ว — บทอื่นแสดงป้าย "กำลังจัดทำ" */
-Manual.READY = ['er-overview', 'patient-arrival', 'triage', 'er-workbench'];
+/** บทที่มีเนื้อหาแล้ว */
+Manual.READY = ['er-overview', 'triage-queue', 'triage', 'doctor', 'er-nurse'];
 
-/** บทแนะนำบนหน้าแรก (ไม่เกิน 4 บท) — เปลี่ยนได้ตามต้องการ */
-Manual.FEATURED = ['er-overview', 'patient-arrival', 'triage', 'er-workbench'];
-/** รูปประจำบท (สัดส่วน 16:10) — บทที่ไม่มีรูปจะใช้ภาพแทนอัตโนมัติ */
+/** บทแนะนำบนหน้าแรก (ไม่เกิน 4 บท) */
+Manual.FEATURED = ['triage-queue', 'triage', 'doctor', 'er-nurse'];
+/** รูปประจำบท (สัดส่วน 16:10) */
 Manual.CHAPTER_IMG = {
   'er-overview': 'assets/images/journey/er-flow-map.jpg',
-  'patient-arrival': 'assets/images/journey/thumb/patient-arrival.png',
+  'triage-queue': 'assets/images/journey/thumb/patient-arrival.png',
   'triage': 'assets/images/journey/thumb/triage-patient.png',
-  'er-workbench': 'assets/images/journey/thumb/er-workbench.png',
+  'doctor': 'assets/images/journey/thumb/patient-assessment.png',
+  'er-nurse': 'assets/images/journey/thumb/er-treatment.png',
 };
 
 /** วันที่อัปเดตเนื้อหาล่าสุด (แสดงที่ส่วนท้ายเว็บ) */
-Manual.UPDATED = '4 ธ.ค. 2569';
+Manual.UPDATED = '10 ธ.ค. 2569';
