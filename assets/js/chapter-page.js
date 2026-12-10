@@ -10,7 +10,7 @@
   'use strict';
   const { $, $$, esc, md, fmt, reduceMotion, chapterUrl, chapterById } = M.util;
   const Role = M.Role;
-  const id = new URLSearchParams(location.search).get('id') || 'er-overview';
+  const id = new URLSearchParams(location.search).get('id') || 'triage-queue';
   const meta = chapterById(id);
 
   M.shell({ currentId: id });
@@ -67,8 +67,7 @@
     const g = M.GROUPS.find(x => x.id === meta.group) || { title: '' };
     const gi = Math.max(0, M.GROUPS.findIndex(x => x.id === meta.group)) % 7;
     const ready = (M.READY || []).includes(meta.id);
-    const EXTRA = { er_head: 'หัวหน้า ER', admin: 'ผู้ดูแลระบบ', registration: 'เจ้าหน้าที่ลงทะเบียน', lab_staff: 'ห้องปฏิบัติการ' };
-    const roleNames = meta.roles.includes('all') ? ['ทุกบทบาท'] : [...new Set(meta.roles.map(r => (M.ROLES.find(x => x.id === r) || {}).name || EXTRA[r] || r))];
+    const roleNames = meta.roles.includes('all') ? ['ทุกบทบาท'] : [...new Set(meta.roles.map(r => (M.ROLES.find(x => x.id === r) || {}).name || r))];
     $('#chMeta').innerHTML = `<span class="cm-chip cm-status ${ready ? 'ok' : 'draft'}">${ready ? '● พร้อมใช้' : '○ กำลังจัดทำ'}</span>` +
       `<span class="cm-chip"><i>สำหรับ</i>${roleNames.map(esc).join(' · ')}</span>`;
     const img = (M.CHAPTER_IMG || {})[meta.id];

@@ -26,7 +26,7 @@ window.Manual = window.Manual || {};
       ],
     },
     summary: 'วงจรของคิวคัดกรอง: เปิดคิว → คัดกรอง → ส่งตรวจ → ออกจากคิว ทุกขั้นอยู่ในแท็บเล็ตเครื่องเดียว',
-    where: { before: ['er-overview'], after: ['triage', 'doctor'] },
+    where: { before: [], after: ['triage', 'doctor'] },
     sections: [
       { id: 'overview', title: 'ภาพรวม', blocks: [
         { type: 'p', text: 'พยาบาลคัดกรองเริ่มงานจาก **คิวคัดกรอง** เลือกผู้ป่วยที่รอ คัดกรองให้ครบ แล้วกด **ส่งตรวจ** ผู้ป่วยจะออกจากคิวคัดกรองไปอยู่ในคิวแพทย์ทันที' },

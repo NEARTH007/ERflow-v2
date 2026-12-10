@@ -2,14 +2,12 @@
 window.Manual = window.Manual || {};
 
 Manual.GROUPS = [
-  { id: 'start', title: 'เริ่มต้นใช้งาน' },
   { id: 'triage', title: 'ช่วงที่ 1 · คัดกรอง' },
   { id: 'doctor', title: 'ช่วงที่ 2 · แพทย์ตรวจและสั่งการรักษา' },
   { id: 'nurse', title: 'ช่วงที่ 3–4 · พยาบาล ER และออกจาก ER' },
 ];
 
 Manual.CHAPTERS = [
-  { id: 'er-overview', num: 1, group: 'start', roles: ['all'], title: 'ภาพรวม ER Paperless · 4 ช่วงงาน ระบบเดียว', summary: 'คัดกรอง → แพทย์ → พยาบาล ER → ออกจาก ER ข้อมูลไหลต่อโดยไม่ต้องเขียนซ้ำ' },
   { id: 'triage-queue', num: 10, group: 'triage', roles: ['er_nurse_triage'], hasClip: true, title: 'คิวคัดกรอง: เปิดคิว → คัดกรอง → ส่งตรวจ', summary: 'ดูคิว ตรวจทานข้อมูลลงทะเบียน วัดสัญญาณชีพ ให้ระดับ ESI แล้วส่งเข้าคิวแพทย์' },
   { id: 'triage', num: 11, group: 'triage', roles: ['er_nurse_triage'], hasClip: true, title: 'คัดกรองผู้ป่วย 3 ราย ไม่มีกระดาษสักแผ่น', summary: 'อ่านบัตร เล่าอาการให้ AI เติมฟอร์ม Fast track ระดับ ESI และส่งตรวจ' },
   { id: 'doctor', num: 20, group: 'doctor', roles: ['er_doctor'], hasClip: true, title: 'แพทย์ ER: ตรวจ สั่ง วินิจฉัย ในหน้าเดียว', summary: 'สรุปเคส ประวัติและตรวจร่างกาย สั่งการรักษาด้วย Standing Order และวินิจฉัยด้วย AI' },
@@ -33,13 +31,12 @@ Manual.JOURNEY = [
 ];
 
 /** บทที่มีเนื้อหาแล้ว */
-Manual.READY = ['er-overview', 'triage-queue', 'triage', 'doctor', 'er-nurse'];
+Manual.READY = ['triage-queue', 'triage', 'doctor', 'er-nurse'];
 
 /** บทแนะนำบนหน้าแรก (ไม่เกิน 4 บท) */
 Manual.FEATURED = ['triage-queue', 'triage', 'doctor', 'er-nurse'];
 /** รูปประจำบท (สัดส่วน 16:10) */
 Manual.CHAPTER_IMG = {
-  'er-overview': 'assets/images/journey/er-flow-map.jpg',
   'triage-queue': 'assets/images/journey/thumb/patient-arrival.png',
   'triage': 'assets/images/journey/thumb/triage-patient.png',
   'doctor': 'assets/images/journey/thumb/patient-assessment.png',
