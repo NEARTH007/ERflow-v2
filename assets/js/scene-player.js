@@ -218,6 +218,7 @@ window.Manual = window.Manual || {};
       vid = document.createElement('video'); vid.className = 'scene-video'; vid.src = url(scene.video.src); vid.playsInline = true; vid.preload = 'metadata';
       if (scene.video.poster) vid.poster = url(scene.video.poster);
       stage.insertBefore(vid, cv); cv.hidden = true;
+      stage.insertAdjacentHTML('beforeend', '<span class="demo-tag" aria-hidden="true">วิดีโอสาธิต<span> · อยู่ระหว่างพัฒนา</span></span>');
       // วิดีโอมีคำบรรยายฝังในภาพอยู่แล้ว → ปิดคำบรรยายซ้อน · ปุ่มเสียงใช้เปิด/ปิดเสียงวิดีโอแทนเสียงสังเคราะห์
       P.captions = false; q('[data-act=cc]').hidden = true;
       const vb = q('[data-act=tts]'); vb.setAttribute('aria-label', 'เปิด/ปิดเสียง'); vb.title = 'เปิด/ปิดเสียง (V)';

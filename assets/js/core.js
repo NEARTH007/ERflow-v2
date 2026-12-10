@@ -131,7 +131,7 @@ window.Manual = window.Manual || {};
     Role.init();
     const side = $('#sidebar');
     side.innerHTML = `
-      <a class="brand brand-v2" href="index.html" aria-label="คู่มือการใช้งาน HOSxP ER — หน้าแรก"><span class="bv-logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#fff"/><path d="M4 23h6l2-4 3 8 3-12 2 8h8" fill="none" stroke="#7ff0e0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/></svg></span><span class="bv-text"><b>HOSxP ER</b><small>คู่มือการใช้งาน</small></span><span class="bv-tag">v1.0</span></a>
+      <a class="brand brand-v2" href="index.html" aria-label="คู่มือการใช้งาน HOSxP ER — หน้าแรก"><span class="bv-logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#fff"/><path d="M4 23h6l2-4 3 8 3-12 2 8h8" fill="none" stroke="#7ff0e0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/></svg></span><span class="bv-text"><b>HOSxP ER</b><small>คู่มือการใช้งาน</small></span><span class="bv-tag" title="ฉบับทดลอง อยู่ระหว่างพัฒนา">Preview</span></a>
       <a class="side-home${currentId ? '' : ' is-on'}" href="index.html"${currentId ? '' : ' aria-current="page"'}><span class="sh-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.6 12 3.8l8.5 6.8V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></span><span>หน้าแรก</span><small>ภาพรวมคู่มือ</small></a>
       <button class="side-btn" id="openSearch" type="button"><span aria-hidden="true">⌕</span> ค้นหาในคู่มือ</button>
       <div class="role-pick" role="group" aria-label="แสดงสำหรับบทบาท"><span class="rp-label">แสดงสำหรับ</span>
@@ -235,7 +235,8 @@ window.Manual = window.Manual || {};
             <span class="sf-progress"><i style="width:${Math.round(ready / total * 100)}%"></i></span><small>เนื้อหาพร้อมใช้ ${ready} จาก ${total} บท · อัปเดตล่าสุด ${M.UPDATED || '-'}</small></div>
           <nav class="sf-links" aria-label="ลิงก์ส่วนท้าย"><b>ไปที่</b><a href="index.html">หน้าแรก</a><a href="index.html#patient-journey">เส้นทางผู้ป่วย</a><a href="index.html#tocTitle">สารบัญทั้งหมด</a></nav>
           <div class="sf-help"><b>ต้องการความช่วยเหลือ</b><span>พบปัญหาการใช้งานหรือเนื้อหาไม่ตรงกับหน้าจอจริง แจ้งผู้ดูแลระบบ HOSxP ของโรงพยาบาล</span><button type="button" class="sf-top-btn">↑ กลับขึ้นด้านบน</button></div>
-        </div>`;
+        </div>
+        <p class="sf-note">ฉบับทดลอง · อยู่ระหว่างพัฒนา — วิดีโอและภาพหน้าจอในคู่มือนี้เป็นการสาธิตจากระบบตัวอย่าง หน้าจอและขั้นตอนจริงอาจแตกต่างไปตามเวอร์ชันและการตั้งค่าของแต่ละโรงพยาบาล</p>`;
       main.appendChild(foot);
       $('.sf-top-btn', foot).addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
     }
