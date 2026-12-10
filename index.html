@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คู่มือการใช้งาน HOSxP ER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+<meta name="theme-color" content="#1a4c9c">
+<link rel="stylesheet" href="assets/css/manual.css?v=20261207x">
+</head>
+<body>
+<div class="layout home">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main id="main" tabindex="-1">
+    <header class="hx" id="hero">
+      <div class="hx-bg" aria-hidden="true"><i class="hx-blob b1"></i><i class="hx-blob b2"></i><i class="hx-blob b3"></i><i class="hx-grid"></i><svg class="hx-ecg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 80h330l18-4 14-30 18 66 22-92 20 74 14-14h120l12-10 12 20 10-10h610"/></svg></div>
+      <div class="hx-copy">
+        <span class="hx-kicker"><span class="hx-live"></span> ห้องฉุกเฉิน · Emergency Department</span>
+        <h1><span>คู่มือการใช้งาน</span> <em>HOSxP ER</em></h1>
+        <p>ตั้งแต่ผู้ป่วยมาถึงจนจำหน่าย ดูวิธีกดทีละขั้น แยกตามบทบาท ค้นหาได้ในไม่กี่วินาที</p>
+        <button class="hx-search" id="heroSearch" type="button"><span class="hx-search-ic" aria-hidden="true">⌕</span><span class="hx-search-txt">ค้นหา เช่น คัดแยก, สั่งยา, จำหน่าย…</span></button>
+        <div class="hx-quick"><span>เริ่มเร็ว</span><span id="heroQuick"></span></div>
+      </div>
+      <div class="hx-stage" aria-hidden="true">
+        <div class="hx-3d" id="hero3d">
+          <div class="tab-frame"><div class="tab-scale" id="heroTab"></div></div>
+          <div class="fx fx-btn" style="--d:120"><i>＋</i>ส่งตรวจผู้ป่วยใหม่</div>
+        </div>
+        <div class="hx-legend">ภาพจำลองแอป · ข้อมูลสมมติ</div>
+      </div>
+      <div class="fx-toast fx-alert" id="heroToast">
+        <div class="al-top"><span class="al-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.2 1.6M4.5 5.5 7 3.5M19.5 5.5 17 3.5"/></svg></span><span>ถึงรอบสังเกตอาการ</span><b id="alTime">14:07 น.</b><i class="al-x" aria-hidden="true">✕</i></div>
+        <b class="al-who" id="alWho">เตียง MM102 · น.ส. สมใจ ตัวอย่าง</b>
+        <small class="al-sub" id="alSub">วัดสัญญาณชีพทุก 15 นาที · รอบที่ 3/4</small>
+        <div class="al-btns"><span class="al-snooze">อีก 5 นาที</span><span class="al-save">บันทึกรอบ</span></div>
+      </div>
+    </header>
+    <div class="ecg-line" id="ecgLine" aria-hidden="true"></div>
+
+    <section class="home-sec" aria-labelledby="roleTitle">
+      <h2 id="roleTitle">คุณทำงานในบทบาทใด</h2>
+      <p>เลือกบทบาทเพื่อแสดงเฉพาะบทที่เกี่ยวข้อง ระบบจะจำค่าที่เลือกไว้ · <span class="home-count" id="homeCount"></span></p>
+      <div class="role-cards" id="roleCards" role="radiogroup" aria-labelledby="roleTitle"></div>
+    </section>
+
+    <section class="home-sec" id="patient-journey" aria-labelledby="jTitle">
+      <h2 id="jTitle">เส้นทางผู้ป่วยใน ER</h2>
+      <p>คลิกแต่ละขั้นเพื่อดูวิธีใช้งาน หรือดูภาพรวม 3 โซนด้านล่าง</p>
+      <div class="journey" id="journey"></div>
+      <div class="flow-map" id="flowMap">
+        <figure class="flow-map-art">
+          <img src="assets/images/journey/er-flow-map.jpg" alt="แผนภาพ 3 โซนของงานห้องฉุกเฉิน: คัดกรอง ตรวจรักษา และหลังการตรวจ" width="1300" height="1399" loading="lazy">
+          <button class="map-pin" data-phase="1" style="--x:65.2%;--y:9.9%" aria-label="โซน 1 คัดกรอง"><span>1</span></button>
+          <button class="map-pin" data-phase="2" style="--x:16.9%;--y:40.2%" aria-label="โซน 2 ตรวจรักษา"><span>2</span></button>
+          <button class="map-pin" data-phase="3" style="--x:68.8%;--y:67.4%" aria-label="โซน 3 หลังการตรวจ"><span>3</span></button>
+        </figure>
+        <div class="flow-side"><span class="flow-kicker">ภาพรวม 3 โซนงาน</span><ol class="flow-phases" id="flowPhases"></ol></div>
+      </div>
+    </section>
+
+    <section class="home-sec toc-sec" aria-labelledby="tocTitle">
+      <h2 id="tocTitle">สารบัญทั้งหมด</h2>
+      <p><span class="toc-key"><i class="k-ready"></i>พร้อมใช้</span><span class="toc-key"><i class="k-draft"></i>กำลังจัดทำ</span></p>
+    </section>
+    <div id="groups"></div>
+  </main>
+</div>
+
+<!-- ลำดับโหลด: data → core → หน้า -->
+<script src="data/roles.js?v=20261207x"></script>
+<script src="data/manifest.js?v=20261207x"></script>
+<script src="assets/js/core.js?v=20261207x"></script>
+<script src="assets/js/home-page.js?v=20261207x"></script>
+</body>
+</html>
