@@ -2,12 +2,12 @@
 window.Manual = window.Manual || {};
 (function () {
   const F = [0.005, 0.005, 0.99, 0.99];            // จุดเน้นภาพนิ่ง = ทั้งภาพ
-  const S = (n, title) => ({ src: `screens/step-0${n}.jpg`, size: [820, 540], title });
+  const S = (n, title) => ({ src: `screens/step-0${n}.jpg`, size: [1366, 900], title });
   const R = ['er_nurse_triage'];
   Manual.chapterData = Manual.chapterData || {};
   Manual.chapterData['triage-queue'] = {
     scene: {
-      id: 'triage-queue', rev: '1', base: 'media/triage-queue/', brand: 'BMS ER Paperless', num: 10,
+      id: 'triage-queue', rev: '2', base: 'media/triage-queue/', brand: 'BMS ER Paperless', num: 10,
       title: 'คิวคัดกรอง', video: { current: true, src: 'clip.mp4', poster: 'screens/poster.jpg' },
       intro: { duration: 11 }, outro: { duration: 0 },
       segments: [
@@ -21,7 +21,7 @@ window.Manual = window.Manual || {};
           subtitle: 'วัดสัญญาณชีพใหม่ตอนคัดกรอง หมุนเลือกค่า เช่น BP 176/98 แล้วประเมิน GCS (เช่น 15) ระดับความรู้สึกตัว (ตื่นดี) และระดับความปวด' },
         { label: 'ระดับ ESI และสรุปก่อนส่งตรวจ', roles: R, duration: 17, focus: F, screen: S(5, 'สรุปก่อนส่งตรวจ'),
           subtitle: 'Stroke STEMI และ Sepsis ได้ ESI อย่างน้อยระดับ 2 หน้าสรุปก่อนส่งตรวจรวมข้อมูลทั้งหมด ถ้ายังไม่มี ESI จะส่งตรวจไม่ได้' },
-        { label: 'ส่งตรวจและออกจากคิว', roles: R, duration: 16.622, focus: F, screen: S(6, 'คิวตรวจรักษา'),
+        { label: 'ส่งตรวจและออกจากคิว', roles: R, duration: 16.56, focus: F, screen: S(6, 'คิวตรวจรักษา'),
           subtitle: 'ยืนยันส่งตรวจ ผู้ป่วยเข้าคิวรอตรวจ จำนวนคิวคัดกรองลดลง แล้วเริ่มรายถัดไปจากรายที่รอนานที่สุด' },
       ],
     },

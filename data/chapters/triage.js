@@ -2,12 +2,12 @@
 window.Manual = window.Manual || {};
 (function () {
   const F = [0.005, 0.005, 0.99, 0.99];
-  const S = (n, title) => ({ src: `screens/step-0${n}.jpg`, size: [960, 540], title });
+  const S = (n, title) => ({ src: `screens/step-0${n}.jpg`, size: [1920, 1080], title });
   const R = ['er_nurse_triage'];
   Manual.chapterData = Manual.chapterData || {};
   Manual.chapterData['triage'] = {
     scene: {
-      id: 'triage', rev: '1', base: 'media/triage/', brand: 'BMS ER Paperless', num: 11,
+      id: 'triage', rev: '2', base: 'media/triage/', brand: 'BMS ER Paperless', num: 11,
       title: 'คัดกรองผู้ป่วย 3 ราย', video: { current: true, src: 'clip.mp4', poster: 'screens/poster.jpg' },
       intro: { duration: 41 }, outro: { duration: 0 },
       segments: [
@@ -21,7 +21,7 @@ window.Manual = window.Manual || {};
           subtitle: 'นายประยูร งูกัดที่เท้า เดินมาเอง เริ่มด้วย "อ่านบัตรประชาชน" ได้ชื่อ HN และประวัติแพ้ยา Penicillin จาก HOSxP หน้าสรุปแสดงการแพ้ยาชัดเจน พยาบาลเลือก ESI 3 เอง เลือกแพทย์แล้วส่งตรวจ ใช้เวลาไม่ถึง 2 นาที' },
         { label: 'ทั้ง 3 รายเข้าคิวแพทย์', roles: R, duration: 9, focus: F, screen: S(5, 'คิวตรวจรักษา'),
           subtitle: 'ทั้ง 3 รายอยู่ในคิวตรวจรักษาของแพทย์แล้ว กรองดูเฉพาะผู้ป่วย Fast track ได้ในแตะเดียว' },
-        { label: 'สรุป 6 จุดเด่น', roles: R, duration: 60.955, focus: F, screen: S(6, 'สรุปจุดเด่น'),
+        { label: 'สรุป 6 จุดเด่น', roles: R, duration: 60.88, focus: F, screen: S(6, 'สรุปจุดเด่น'),
           subtitle: 'อ่านบัตรครั้งเดียว เล่าอาการครั้งเดียว Fast track นาฬิกาเริ่มเอง วงล้อสัญญาณชีพ ระบบเสนอ ESI และส่งตรวจให้แพทย์เห็นทันที' },
       ],
     },

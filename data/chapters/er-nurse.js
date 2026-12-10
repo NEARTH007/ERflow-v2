@@ -2,12 +2,12 @@
 window.Manual = window.Manual || {};
 (function () {
   const F = [0.005, 0.005, 0.99, 0.99];
-  const S = (n, title) => ({ src: `screens/step-0${n}.jpg`, size: [960, 540], title });
+  const S = (n, title) => ({ src: `screens/step-0${n}.jpg`, size: [1920, 1080], title });
   const R = ['er_nurse'];
   Manual.chapterData = Manual.chapterData || {};
   Manual.chapterData['er-nurse'] = {
     scene: {
-      id: 'er-nurse', rev: '1', base: 'media/er-nurse/', brand: 'BMS ER Paperless', num: 30,
+      id: 'er-nurse', rev: '2', base: 'media/er-nurse/', brand: 'BMS ER Paperless', num: 30,
       title: 'พยาบาล ER: รับคำสั่ง ให้ยา สังเกตอาการ ส่งต่อ', video: { current: true, src: 'clip.mp4', poster: 'screens/poster.jpg' },
       intro: { duration: 38 }, outro: { duration: 0 },
       segments: [
@@ -19,7 +19,7 @@ window.Manual = window.Manual || {};
           subtitle: 'วัดสัญญาณชีพซ้ำในหน้าจอเดียวกับจุดคัดกรอง ค่าเข้ากราฟแนวโน้มให้แพทย์เห็นทันที การ์ดด้านบนบอกงานที่ถึงเวลาของแต่ละคน (เช่น เจาะเลือด) ตารางงานเรียงทุกเตียงตามเวลา เมนู "สังเกตอาการ" แสดงบันทึกพยาบาลตามเวลาพร้อมชื่อผู้บันทึก หน้ากิจกรรมพยาบาลมีตัวชี้วัด (เช่น รับคำสั่งภายใน 30 นาที) และ AI สรุปงานที่ทำแล้วและงานค้าง' },
         { label: 'ส่งต่อ/จำหน่าย (SBAR)', roles: R, duration: 44, focus: F, screen: S(4, 'ส่งต่อ/จำหน่าย'),
           subtitle: 'ตัวอย่างเคส Admit (นางสาวสุภาพ ทดสอบ) เปิดเคสแล้วระบบเตือนแพ้ยาและอาหาร ต้องกด "รับทราบ" เมนู "จำหน่าย" มี Admit, Refer, กลับบ้าน ฯลฯ → เลือก Admit เลือกวอร์ดที่รับ (ICU ศัลยกรรม) เขียน SBAR ทีละหัวข้อโดยพิมพ์หรือพูดผ่านไมค์ บันทึกแล้วระบบลงชื่อพยาบาลและเวลาออกจาก ER' },
-        { label: 'สรุป 6 จุดเด่น', roles: R, duration: 64.497, focus: F, screen: S(5, 'สรุปจุดเด่น'),
+        { label: 'สรุป 6 จุดเด่น', roles: R, duration: 64.4, focus: F, screen: S(5, 'สรุปจุดเด่น'),
           subtitle: 'คำสั่งแพทย์มาถึงทันที รับคำสั่งในแตะเดียว กดค้างบันทึกการให้ยา รอบสังเกตอาการไม่หลุด กิจกรรมพยาบาลกับ AI สรุป และส่งต่อแบบ SBAR' },
       ],
     },

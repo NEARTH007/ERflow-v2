@@ -2,12 +2,12 @@
 window.Manual = window.Manual || {};
 (function () {
   const F = [0.005, 0.005, 0.99, 0.99];
-  const S = (n, title) => ({ src: `screens/step-0${n}.jpg`, size: [960, 540], title });
+  const S = (n, title) => ({ src: `screens/step-0${n}.jpg`, size: [1920, 1080], title });
   const R = ['er_doctor'];
   Manual.chapterData = Manual.chapterData || {};
   Manual.chapterData['doctor'] = {
     scene: {
-      id: 'doctor', rev: '1', base: 'media/doctor/', brand: 'BMS ER Paperless', num: 20,
+      id: 'doctor', rev: '2', base: 'media/doctor/', brand: 'BMS ER Paperless', num: 20,
       title: 'แพทย์ ER: ตรวจ สั่ง วินิจฉัย', video: { current: true, src: 'clip.mp4', poster: 'screens/poster.jpg' },
       intro: { duration: 38 }, outro: { duration: 0 },
       segments: [
@@ -21,7 +21,7 @@ window.Manual = window.Manual || {};
           subtitle: 'AI เสนอโรคที่น่าจะเป็นพร้อมเหตุผล รหัส ICD-10 และโรคอื่นที่ควรนึกถึง เช่น Closed fracture of left clavicle แพทย์เป็นผู้ตัดสินเลือกคำวินิจฉัย เพิ่มเองได้ จากนั้นกด "บันทึกส่งต่อ" (F9) → เลือก Admit → ตรวจทานสรุป → ยืนยันส่งต่อ' },
         { label: 'อีกเคส · งูกัด', roles: R, duration: 11, focus: F, screen: S(5, 'คำสั่งแพทย์ เคสงูกัด'),
           subtitle: 'อีกเคส: นายประยูร งูเขียวหางไหม้กัด มีชุดคำสั่งสำหรับงูกัดทั้ง Antivenom และ Tetanus ให้ Antivenom ตามข้อบ่งชี้' },
-        { label: 'สรุป 6 จุดเด่น', roles: R, duration: 61.747, focus: F, screen: S(6, 'สรุปจุดเด่น'),
+        { label: 'สรุป 6 จุดเด่น', roles: R, duration: 61.68, focus: F, screen: S(6, 'สรุปจุดเด่น'),
           subtitle: 'ข้อมูลคัดกรองมารออยู่แล้ว HPI จากเทมเพลตและ AI ตรวจร่างกายแตะปกติ Standing Order ตามโรค ลงชื่อและเวลาอัตโนมัติ และ AI ช่วยวินิจฉัย' },
       ],
     },
