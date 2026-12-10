@@ -13,6 +13,9 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RANGE_RE = re.compile(r"bytes=(\d*)-(\d*)$")
+# ส่งครั้งละไม่เกิน 2 MB เมื่อเบราว์เซอร์ขอแบบ "ถึงท้ายไฟล์" (bytes=N-)
+# ถ้าส่งทั้งไฟล์ เบราว์เซอร์จะค้างการเชื่อมต่อไว้ตอนหยุดวิดีโอ และคำขอใหม่อาจรอจนวิดีโอไม่เล่น
+CHUNK = 2 * 1024 * 1024
 
 
 class RangeHandler(SimpleHTTPRequestHandler):
@@ -27,7 +30,7 @@ class RangeHandler(SimpleHTTPRequestHandler):
             return super().send_head()
         if m.group(1):
             start = int(m.group(1))
-            end = int(m.group(2)) if m.group(2) else size - 1
+            end = int(m.group(2)) if m.group(2) else start + CHUNK - 1
         else:  # bytes=-N  (N ไบต์สุดท้าย)
             start = max(0, size - int(m.group(2)))
             end = size - 1
@@ -42,7 +45,6 @@ class RangeHandler(SimpleHTTPRequestHandler):
         self._remaining = end - start + 1
         self.send_response(206)
         self.send_header("Content-Type", self.guess_type(path))
-        self.send_header("Accept-Ranges", "bytes")
         self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
         self.send_header("Content-Length", str(self._remaining))
         self.end_headers()
@@ -56,7 +58,10 @@ class RangeHandler(SimpleHTTPRequestHandler):
     def copyfile(self, source, outputfile):
         remaining = getattr(self, "_remaining", None)
         if remaining is None:
-            return super().copyfile(source, outputfile)
+            try:
+                return super().copyfile(source, outputfile)
+            except ConnectionError:
+                return  # เบราว์เซอร์ปิดการเชื่อมต่อเอง เป็นเรื่องปกติ
         try:
             while remaining > 0:
                 chunk = source.read(min(64 * 1024, remaining))
@@ -64,7 +69,7 @@ class RangeHandler(SimpleHTTPRequestHandler):
                     break
                 outputfile.write(chunk)
                 remaining -= len(chunk)
-        except (BrokenPipeError, ConnectionResetError):
+        except ConnectionError:
             pass  # เบราว์เซอร์ยกเลิกคำขอระหว่างเลื่อนวิดีโอ เป็นเรื่องปกติ
         finally:
             self._remaining = None

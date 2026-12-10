@@ -222,6 +222,34 @@ window.Manual = window.Manual || {};
       P.captions = false; q('[data-act=cc]').hidden = true;
       const vb = q('[data-act=tts]'); vb.setAttribute('aria-label', 'เปิด/ปิดเสียง'); vb.title = 'เปิด/ปิดเสียง (V)';
       vid.addEventListener('ended', () => pause());
+      // ให้สถานะปุ่มตามวิดีโอจริงเสมอ: ถ้าเบราว์เซอร์หยุดวิดีโอเอง (แท็บพื้นหลัง ปุ่มสื่อของเครื่อง ฯลฯ) ปุ่มต้องกลับเป็น "เล่น"
+      vid.addEventListener('pause', () => { if (P.playing && !vid.seeking && !reloading) { P.playing = false; syncButtons(); } });
+      vid.addEventListener('playing', () => { clearTimeout(watch); retries = 0; if (!P.playing) { P.playing = true; syncButtons(); } });
+      vid.addEventListener('error', () => { if (P.playing) recover(); });
+    }
+    /* วิดีโอค้าง (ข้อมูลไม่มา) หรือโหลดผิดพลาด → โหลดวิดีโอใหม่ที่ตำแหน่งเดิมแล้วเล่นต่อ */
+    let watch = 0, retries = 0, reloading = false;
+    function armWatch() {
+      if (!vid) return;
+      clearTimeout(watch);
+      const t0 = vid.currentTime;
+      watch = setTimeout(() => { if (P.playing && Math.abs(vid.currentTime - t0) < .2) recover(); }, 6000);
+    }
+    function recover() {
+      clearTimeout(watch);
+      if (retries >= 2) { reloading = false; P.playing = false; syncButtons(); return toast('เล่นวิดีโอไม่ได้ ลองรีเฟรชหน้า (F5)'); }
+      retries++;
+      const t = P.t, src = url(scene.video.src);
+      toast('กำลังโหลดวิดีโอใหม่…');
+      reloading = true;   // เปลี่ยน src แล้ววิดีโอจะยิง pause เอง ไม่ใช่ผู้ใช้กดหยุด
+      vid.addEventListener('loadedmetadata', () => {
+        reloading = false;
+        vid.currentTime = t; vid.playbackRate = P.rate;
+        if (P.playing) { vid.play().catch(() => {}); armWatch(); }
+      }, { once: true });
+      vid.src = src + (src.includes('?') ? '&' : '?') + 'r=' + Date.now();   // คำขอใหม่ ไม่รอคำขอเดิมที่ค้าง
+      vid.load();
+      watch = setTimeout(() => { if (reloading) recover(); }, 8000);   // โหลดใหม่แล้วยังไม่มา → ลองอีกครั้ง
     }
 
     /* ---------- ขนาด canvas ---------- */
@@ -407,19 +435,30 @@ window.Manual = window.Manual || {};
       q('[data-act=mine]').checked = P.mineOnly;
     }
     function play() {
-      if (P.t >= TOTAL - .05) P.t = 0;
+      if (P.t >= TOTAL - .05 || (vid && vid.ended)) P.t = 0;
       P.playing = true;
-      if (vid) { vid.currentTime = P.t; vid.playbackRate = P.rate; vid.play().catch(() => { P.playing = false; syncButtons(); }); }
+      if (vid) {
+        if (vid.error) recover();
+        else {
+          vid.currentTime = P.t; vid.playbackRate = P.rate;
+          vid.play().catch(err => {
+            if (err && err.name === 'AbortError') return;   // ถูกขัดด้วย pause/โหลดใหม่ เป็นเรื่องปกติ
+            P.playing = false; syncButtons(); toast('เล่นวิดีโอไม่ได้ กดเล่นอีกครั้ง');
+          });
+          armWatch();
+        }
+      }
       P.seg = -99; syncButtons();
     }
     function pause() {
-      P.playing = false; if (vid) vid.pause();
+      P.playing = false; reloading = false; clearTimeout(watch); if (vid) vid.pause();
       audioCache.forEach(a => a.pause()); if ('speechSynthesis' in window) speechSynthesis.cancel();
       Object.values(clips).forEach(v => v && v.pause());
       syncButtons();
     }
-    const toggle = () => P.playing ? pause() : play();
-    function seek(t) { P.t = clamp(t, 0, TOTAL); if (vid) vid.currentTime = P.t; P.seg = -99; P.cue = undefined; update(); }
+    const isPlaying = () => vid ? P.playing && !vid.paused : P.playing;
+    const toggle = () => isPlaying() ? pause() : play();
+    function seek(t) { P.t = clamp(t, 0, TOTAL); if (vid) { vid.currentTime = P.t; if (P.playing) armWatch(); } P.seg = -99; P.cue = undefined; update(); }
     function stepTo(i) { seek(i < 0 ? 0 : i >= SEGS.length ? OUTRO_START : SEGS[i].start); }
     function stepBy(d) {
       const i = segAt(P.t);
@@ -448,7 +487,7 @@ window.Manual = window.Manual || {};
       else if (a === 'vtt') downloadVTT();
     });
     q('[data-act=mine]').addEventListener('change', e => { P.mineOnly = e.target.checked; store.set('mineOnly', P.mineOnly); });
-    q('.chips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) { stepTo(+c.dataset.i); if (!P.playing) play(); } });
+    q('.chips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) { stepTo(+c.dataset.i); if (!isPlaying()) play(); } });
     q('.rate').addEventListener('change', e => {
       P.rate = +e.target.value; store.set('rate', P.rate);
       if (vid) vid.playbackRate = P.rate; audioCache.forEach(a => a.playbackRate = P.rate); if (P.playing) speak();
