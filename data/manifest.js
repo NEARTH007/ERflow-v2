@@ -28,7 +28,7 @@ Manual.JOURNEY = [
   { title: 'แพทย์ตรวจ', desc: 'สรุปเคส ประวัติ ตรวจร่างกาย', chapter: 'doctor', phase: 2, img: 'assets/images/journey/thumb/patient-assessment.png' },
   { title: 'สั่งการรักษา', desc: 'Standing Order ตามโรค', chapter: 'doctor', t: '2:08', phase: 2, img: 'assets/images/journey/thumb/er-treatment.png' },
   { title: 'รับคำสั่งและให้ยา', desc: 'รับคำสั่ง บันทึกการให้ยา', chapter: 'er-nurse', phase: 2, img: 'assets/images/journey/thumb/er-workbench.png' },
-  { title: 'สังเกตอาการ', desc: 'รอบ V/S และกิจกรรมพยาบาล', chapter: 'er-nurse', t: '2:01', phase: 2, img: 'assets/images/journey/thumb/patient-reevaluation.png' },
+  { title: 'สังเกตอาการ', desc: 'รอบ V/S และกิจกรรมพยาบาล', chapter: 'er-nurse', t: '1:51', phase: 2, img: 'assets/images/journey/thumb/patient-reevaluation.png' },
   { title: 'ส่งต่อ/จำหน่าย', desc: 'Admit · Refer · กลับบ้าน (SBAR)', chapter: 'er-nurse', t: '2:50', phase: 3, img: 'assets/images/journey/thumb/care-summary.png' },
 ];
 

@@ -99,8 +99,9 @@ window.Manual = window.Manual || {};
         .sort((a, b) => (b.ok - a.ok) || ((b.weight || 0) - (a.weight || 0)))
         .slice(0, 40);
       this.sel = 0;
-      const rx = q ? new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi') : null;
-      const hl = s => rx ? esc(s).replace(rx, m => `<mark>${m}</mark>`) : esc(s);
+      // แยกข้อความด้วยคำค้นก่อน แล้วค่อย escape ทีละชิ้น (escape ก่อนจะทำให้ค้น "&" หรือ "amp" แล้ว entity แตก)
+      const rx = q ? new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi') : null;
+      const hl = s => rx ? String(s ?? '').split(rx).map((p, i) => i % 2 ? `<mark>${esc(p)}</mark>` : esc(p)).join('') : esc(s);
       $('#results').innerHTML = this.hits.length
         ? this.hits.map((h, i) => `<li><button type="button" role="option" data-k="${i}" class="${h.ok ? '' : 'other'}" aria-selected="${i === 0}">${hl(h.title)}<small>${esc(h.where || '')}${h.ok ? '' : ' · บทบาทอื่น'}</small></button></li>`).join('')
         : '<li class="empty">ไม่พบ ลองติ๊ก "รวมของบทบาทอื่น"</li>';
