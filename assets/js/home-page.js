@@ -461,11 +461,20 @@
     } else $('.dl-drive').hidden = true;
 
     const closeAll = except => $$('.dl-card.show-qr', list).forEach(c => { if (c !== except) toggle(c, false); });
+    // เปิดจาก 127.0.0.1/localhost: มือถือเข้าลิงก์นั้นไม่ได้ → ขอ IP วง Wi-Fi จาก tools/serve.py --lan
+    const loopback = /^(127\.|localhost$|\[::1\]$)/.test(location.hostname);
+    let baseP = null;
+    const qrBase = () => baseP || (baseP = !loopback ? Promise.resolve(location.href)
+      : fetch('__lan.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => j && j.base).catch(() => null));
     function toggle(card, on) {
       const pop = $('.dl-pop', card), btn = $('[data-qr]', card);
-      if (on && !$('svg', pop)) {
+      if (on && !pop.dataset.ready) {
+        pop.dataset.ready = '1';
         const d = docs.find(x => x.id === card.dataset.doc);
-        $('.dl-qr', pop).innerHTML = M.qrSvg(new URL(d.file, location.href).href, { label: `QR ${d.title}` });
+        qrBase().then(base => {
+          if (base) $('.dl-qr', pop).innerHTML = M.qrSvg(new URL(d.file, base).href, { label: `QR ${d.title}` });
+          else { pop.classList.add('no-qr'); $('p', pop).innerHTML = `<b>${esc(d.title)}</b>เปิดเว็บจากเครื่องนี้ (127.0.0.1) อยู่ มือถือจึงเปิดลิงก์นี้ไม่ได้ ใช้ QR Google Drive ด้านขวาแทน หรือรันเซิร์ฟเวอร์ด้วย <code>serve.py --lan</code>`; }
+        });
       }
       pop.hidden = !on; card.classList.toggle('show-qr', on); btn.setAttribute('aria-expanded', String(on));
     }
