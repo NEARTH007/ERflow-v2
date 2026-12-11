@@ -431,8 +431,12 @@
     const ICON_DL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     const ICON_QR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM14 18.5h2M18.5 14H20" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
     const ICON_GEAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="6.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-dasharray="2.6 2.4"/></svg>';
-    const canQr = typeof M.qrSvg === 'function', perFileQr = canQr && location.protocol !== 'file:';
-    list.innerHTML = docs.map(d => `
+    const canQr = typeof M.qrSvg === 'function';
+    // QR รายเล่มต้องเปิดได้ทุกเครื่อง: ใช้ลิงก์ Drive ของไฟล์ (d.drive) ถ้ามี หรือลิงก์ไฟล์บนเว็บจริง (GitHub Pages)
+    // เปิดจากเครื่องตัวเอง/วง LAN (127.x, 10.x, 192.168.x, file:) มือถือคนอื่นเข้าไม่ได้ → ไม่แสดงปุ่ม QR รายเล่ม
+    const localHost = location.protocol === 'file:' || /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[::1\])/.test(location.hostname);
+    const qrUrl = d => !canQr ? '' : d.drive || (localHost ? '' : new URL(d.file, location.href).href);
+    list.innerHTML = docs.map(d => { const perFileQr = !!qrUrl(d); return `
       <article class="dl-card tone-${esc(d.tone || 'blue')}" data-roles="${esc((d.roles || []).join(' '))}" data-doc="${esc(d.id)}">
         <div class="dl-cover" aria-hidden="true">
           <span class="dl-cover-band">HOSxP ER</span>
@@ -452,7 +456,7 @@
           ${perFileQr ? `<button class="dl-btn icon" type="button" data-qr aria-expanded="false" aria-label="QR สำหรับ${esc(d.title)}" title="QR ของเล่มนี้">${ICON_QR}</button>` : ''}
         </div>
         ${perFileQr ? `<div class="dl-pop" hidden><div class="dl-qr"></div><p>สแกนเพื่อเปิดเล่มนี้<b>${esc(d.title)}</b></p><button class="dl-pop-x" type="button" data-qr-close aria-label="ปิด QR">✕</button></div>` : ''}
-      </article>`).join('');
+      </article>`; }).join('');
     $('#dlCount').textContent = docs.length;
     const link = $('#dlDriveLink'), box = $('#dlDriveQr');
     if (M.DOCS_FOLDER) {
@@ -461,20 +465,11 @@
     } else $('.dl-drive').hidden = true;
 
     const closeAll = except => $$('.dl-card.show-qr', list).forEach(c => { if (c !== except) toggle(c, false); });
-    // เปิดจาก 127.0.0.1/localhost: มือถือเข้าลิงก์นั้นไม่ได้ → ขอ IP วง Wi-Fi จาก tools/serve.py --lan
-    const loopback = /^(127\.|localhost$|\[::1\]$)/.test(location.hostname);
-    let baseP = null;
-    const qrBase = () => baseP || (baseP = !loopback ? Promise.resolve(location.href)
-      : fetch('__lan.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => j && j.base).catch(() => null));
     function toggle(card, on) {
       const pop = $('.dl-pop', card), btn = $('[data-qr]', card);
-      if (on && !pop.dataset.ready) {
-        pop.dataset.ready = '1';
+      if (on && !$('svg', pop)) {
         const d = docs.find(x => x.id === card.dataset.doc);
-        qrBase().then(base => {
-          if (base) $('.dl-qr', pop).innerHTML = M.qrSvg(new URL(d.file, base).href, { label: `QR ${d.title}` });
-          else { pop.classList.add('no-qr'); $('p', pop).innerHTML = `<b>${esc(d.title)}</b>เปิดเว็บจากเครื่องนี้ (127.0.0.1) อยู่ มือถือจึงเปิดลิงก์นี้ไม่ได้ ใช้ QR Google Drive ด้านขวาแทน หรือรันเซิร์ฟเวอร์ด้วย <code>serve.py --lan</code>`; }
-        });
+        $('.dl-qr', pop).innerHTML = M.qrSvg(qrUrl(d), { label: `QR ${d.title}` });
       }
       pop.hidden = !on; card.classList.toggle('show-qr', on); btn.setAttribute('aria-expanded', String(on));
     }
