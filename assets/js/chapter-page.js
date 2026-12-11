@@ -22,6 +22,9 @@
   $('#crumb').innerHTML = `<a class="crumb-home" href="index.html"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3.5 10.6 12 3.8l8.5 6.8V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/></svg>หน้าแรก</a><span class="crumb-sep">›</span>${esc((M.GROUPS.find(g => g.id === meta.group) || {}).title || '')} · บทที่ ${meta.num}`;
   renderPrevNext();
   renderHeroMeta();
+  // ปุ่มเปิดคู่มือ PDF ของบทบาทที่ตรงกับบทนี้ (Manual.DOCS[].chapters)
+  const doc = (M.DOCS || []).find(d => (d.chapters || []).includes(id)), acts = $('.ch-hero .actions');
+  if (doc && acts) acts.insertAdjacentHTML('beforeend', `<a class="pill-btn" href="${esc(doc.file)}" target="_blank" rel="noopener" title="${esc(doc.title)} · ${doc.pages} หน้า · ${esc(doc.size)}">📄 คู่มือ PDF</a>`);
 
   // โหลดข้อมูลบท
   const s = document.createElement('script');

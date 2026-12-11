@@ -424,6 +424,59 @@
     </a>`;
   }).join('');
 
+  /* ---------- คู่มือฉบับเต็ม (PDF) + QR ---------- */
+  (function renderDocs() {
+    const docs = M.DOCS || [], list = $('#dlList');
+    if (!list || !docs.length) { const s = $('#manuals'); if (s) s.hidden = true; return; }
+    const ICON_DL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const ICON_QR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM14 18.5h2M18.5 14H20" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+    const ICON_GEAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="6.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-dasharray="2.6 2.4"/></svg>';
+    const canQr = typeof M.qrSvg === 'function', perFileQr = canQr && location.protocol !== 'file:';
+    list.innerHTML = docs.map(d => `
+      <article class="dl-card tone-${esc(d.tone || 'blue')}" data-roles="${esc((d.roles || []).join(' '))}" data-doc="${esc(d.id)}">
+        <div class="dl-cover" aria-hidden="true">
+          <span class="dl-cover-band">HOSxP ER</span>
+          <span class="dl-cover-art">${d.img ? `<img src="${esc(d.img)}" alt="" loading="lazy">` : ICON_GEAR}</span>
+          <span class="dl-cover-lines"><i></i><i></i><i></i></span>
+          <span class="dl-cover-pdf">PDF</span>
+        </div>
+        <div class="dl-body">
+          <span class="dl-who">${esc(d.who)}<em class="dl-mine">บทบาทของคุณ</em></span>
+          <h3>${esc(d.title)}</h3>
+          <small class="dl-sub">${esc(d.sub)}</small>
+          <span class="dl-meta">${d.pages} หน้า · ${esc(d.size)}</span>
+        </div>
+        <div class="dl-actions">
+          <a class="dl-btn" href="${esc(d.file)}" download="${esc(d.name)}">${ICON_DL}ดาวน์โหลด</a>
+          <a class="dl-btn ghost" href="${esc(d.file)}" target="_blank" rel="noopener">เปิดอ่าน</a>
+          ${perFileQr ? `<button class="dl-btn icon" type="button" data-qr aria-expanded="false" aria-label="QR สำหรับ${esc(d.title)}" title="QR ของเล่มนี้">${ICON_QR}</button>` : ''}
+        </div>
+        ${perFileQr ? `<div class="dl-pop" hidden><div class="dl-qr"></div><p>สแกนเพื่อเปิดเล่มนี้<b>${esc(d.title)}</b></p><button class="dl-pop-x" type="button" data-qr-close aria-label="ปิด QR">✕</button></div>` : ''}
+      </article>`).join('');
+    $('#dlCount').textContent = docs.length;
+    const link = $('#dlDriveLink'), box = $('#dlDriveQr');
+    if (M.DOCS_FOLDER) {
+      link.href = M.DOCS_FOLDER;
+      if (canQr) box.innerHTML = M.qrSvg(M.DOCS_FOLDER, { label: 'QR โฟลเดอร์คู่มือบน Google Drive' }); else box.hidden = true;
+    } else $('.dl-drive').hidden = true;
+
+    const closeAll = except => $$('.dl-card.show-qr', list).forEach(c => { if (c !== except) toggle(c, false); });
+    function toggle(card, on) {
+      const pop = $('.dl-pop', card), btn = $('[data-qr]', card);
+      if (on && !$('svg', pop)) {
+        const d = docs.find(x => x.id === card.dataset.doc);
+        $('.dl-qr', pop).innerHTML = M.qrSvg(new URL(d.file, location.href).href, { label: `QR ${d.title}` });
+      }
+      pop.hidden = !on; card.classList.toggle('show-qr', on); btn.setAttribute('aria-expanded', String(on));
+    }
+    list.addEventListener('click', e => {
+      const card = e.target.closest('.dl-card'); if (!card) return;
+      if (e.target.closest('[data-qr]')) { const on = !card.classList.contains('show-qr'); closeAll(card); toggle(card, on); if (on) $('[data-qr-close]', card).focus(); }
+      else if (e.target.closest('[data-qr-close]')) { toggle(card, false); $('[data-qr]', card).focus(); }
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(null); });
+  })();
+
   /* ---------- การ์ดบทแยกหมวด ---------- */
   $('#groups').innerHTML = M.GROUPS.map((g, groupIndex) => {
     const items = M.CHAPTERS.filter(c => c.group === g.id);
@@ -442,6 +495,7 @@
     let shown = 0;
     $$('.ch-card').forEach(a => { const roles = a.dataset.roles.split(' '), ok = Role.match(roles, role); a.hidden = !ok; if (ok) shown++; a.classList.toggle('for-you', Role.mine(roles, role)); });
     $$('.rd-card').forEach(a => { a.hidden = !Role.match(a.dataset.roles.split(' '), role); });
+    $$('.dl-card').forEach(c => c.classList.toggle('for-you', Role.mine(c.dataset.roles.split(' ').filter(Boolean), role)));   // เล่มของบทบาทนี้ขึ้นก่อน
     $$('.group').forEach(g => {
       const visible = $$('.ch-card', g).filter(a => !a.hidden).length;
       g.hidden = visible === 0;
