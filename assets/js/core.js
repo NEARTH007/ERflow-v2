@@ -215,8 +215,14 @@ window.Manual = window.Manual || {};
     });
 
     // มือถือ
-    $('#menuBtn').addEventListener('click', () => { const o = side.classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', String(o)); });
-    document.addEventListener('click', e => { if (side.classList.contains('open') && !e.target.closest('#sidebar,#menuBtn')) { side.classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false'); } });
+    // เมนูบนมือถือ/iPad: เปิดแล้วหรี่พื้นหลัง ปุ่มเปลี่ยนเป็น "ปิดเมนู" · แตะนอกเมนูหรือกด Esc เพื่อปิด
+    const setMenu = o => {
+      side.classList.toggle('open', o); document.body.classList.toggle('menu-open', o);
+      const mb = $('#menuBtn'); mb.setAttribute('aria-expanded', String(o)); mb.textContent = o ? '✕ ปิดเมนู' : '☰ เมนู';
+    };
+    $('#menuBtn').addEventListener('click', () => setMenu(!side.classList.contains('open')));
+    document.addEventListener('click', e => { if (side.classList.contains('open') && !e.target.closest('#sidebar,#menuBtn')) setMenu(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && side.classList.contains('open')) setMenu(false); });
 
     // แถบความคืบหน้าการอ่าน
     addEventListener('scroll', () => {
