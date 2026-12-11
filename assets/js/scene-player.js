@@ -202,7 +202,6 @@ window.Manual = window.Manual || {};
       </nav>
       <div class="player-foot">
         ${MIXED ? '<label><input type="checkbox" data-act="mine"> เล่นเฉพาะขั้นของบทบาทฉัน</label>' : ''}
-        <button class="link" type="button" data-act="copy" title="คัดลอกลิงก์ที่เปิดคลิปนี้ตรงเวลาที่ดูอยู่ ส่งให้เพื่อนร่วมงานได้">${ICON.link} คัดลอกลิงก์ช่วงนี้</button>
         ${IS_VIDEO ? '' : `<button class="link" type="button" data-act="vtt">${ICON.dl} คำบรรยาย .vtt</button>`}
         <span class="keys">คีย์ลัด: Space เล่น/หยุด · ← → 5 วินาที · , . ขั้นตอน · ${IS_VIDEO ? 'M เสียง' : 'C V'} · F เต็มจอ</span>
       </div>`;
@@ -546,7 +545,6 @@ window.Manual = window.Manual || {};
         toast(P.tts ? 'เปิดเสียงสังเคราะห์ (ใช้เฉพาะขั้นที่ไม่มีไฟล์เสียง)' : 'ปิดเสียงสังเคราะห์');
       }
       else if (a === 'fs') document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen && root.requestFullscreen().catch(() => {});
-      else if (a === 'copy') copyLink();
       else if (a === 'vtt') downloadVTT();
     });
     if (MIXED) q('[data-act=mine]').addEventListener('change', e => { P.mineOnly = e.target.checked; store.set('mineOnly', P.mineOnly); });
@@ -595,11 +593,6 @@ window.Manual = window.Manual || {};
       if (!isNaN(t)) { seek(t); root.scrollIntoView({ block: 'center' }); }
     }
     addEventListener('hashchange', readHash);
-    async function copyLink() {
-      const link = location.href.split('#')[0] + '#t=' + fmt(P.t);
-      try { await navigator.clipboard.writeText(link); toast('คัดลอกลิงก์ที่ ' + fmt(P.t) + ' แล้ว'); }
-      catch { try { history.replaceState(null, '', '#t=' + fmt(P.t)); } catch {} toast('ใส่เวลาไว้ในแถบที่อยู่แล้ว คัดลอกจากตรงนั้นได้'); }
-    }
 
     /* ---------- WebVTT ---------- */
     function toVTT() {
