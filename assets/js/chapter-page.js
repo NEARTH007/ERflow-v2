@@ -216,7 +216,7 @@
       bn.innerHTML = isAll ? '' : `<div><p><strong>มุมมองของ${esc(Role.name(role))}</strong> — ${mine.length
         ? 'ขั้นที่เกี่ยวกับคุณ: ' + mine.map(sg => `<a href="#step-${sg.i + 1}">${sg.i + 1}. ${esc(sg.label)}</a>`).join(', ')
         : 'ไม่มีขั้นที่ลงมือเองในเส้นทางนี้ ดูภาพรวมได้ตามปกติ'}</p>
-        <div class="rb-actions">${mine.length && player ? '<button class="btn" type="button" data-rb="mine">▶ เล่นเฉพาะขั้นของฉัน</button>' : ''}
+        <div class="rb-actions">${mine.length && player ? `<button class="btn" type="button" data-rb="mine">${mine.length === SEGS.length ? '▶ เล่นคลิป' : '▶ เล่นเฉพาะขั้นของฉัน'}</button>` : ''}
         <button class="btn ghost" type="button" data-rb="all">ดูทุกบทบาท</button></div></div>`;
       buildTOC();
     });

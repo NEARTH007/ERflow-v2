@@ -32,6 +32,8 @@ window.Manual = window.Manual || {};
     cc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 10.2a2.2 2.2 0 1 0 0 3.6M17 10.2a2.2 2.2 0 1 0 0 3.6"/></svg>',
     fs: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
     voice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+    voiceLow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>',
+    voiceOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>',
     link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
     dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>',
   };
@@ -167,6 +169,10 @@ window.Manual = window.Manual || {};
     const clips = { bg: makeClip(scene.background, true), intro: makeClip(scene.intro && scene.intro.clip), outro: makeClip(scene.outro && scene.outro.clip) };
 
     /* ---------- DOM ---------- */
+    // คลิปวิดีโอจริงมีคำบรรยายฝังในภาพ (ไฟล์ .vtt จากข้อความสรุปไม่ตรงกับเสียงพูด → ไม่ให้ดาวน์โหลด)
+    // "เล่นเฉพาะขั้นของบทบาทฉัน" มีประโยชน์เฉพาะคลิปที่มีหลายบทบาทปนกัน
+    const IS_VIDEO = !!(scene.video && scene.video.current && scene.video.src);
+    const MIXED = new Set(SEGS.map(s => s.roles.join(' '))).size > 1;
     root.classList.add('player');
     root.innerHTML = `
       <div class="stage">
@@ -187,7 +193,7 @@ window.Manual = window.Manual || {};
         <span class="time">0:00 / ${fmt(TOTAL)}</span>
         <select class="rate" aria-label="ความเร็ว">${[0.75, 1, 1.25, 1.5, 2].map(r => `<option value="${r}">${r}x</option>`).join('')}</select>
         <button class="txt-btn" data-act="cc" type="button" title="คำบรรยาย (C)"></button>
-        <button class="ibtn" data-act="tts" type="button" aria-label="เสียงสังเคราะห์" title="อ่านออกเสียง (V)">${ICON.voice}</button>
+        <div class="vol"><button class="ibtn" data-act="tts" type="button" aria-label="เสียงสังเคราะห์" title="อ่านออกเสียง (V)">${ICON.voice}</button><input class="vol-range" type="range" min="0" max="1" step="0.05" value="1" aria-label="ระดับเสียง" title="ระดับเสียง" hidden></div>
         <button class="ibtn" data-act="fs" type="button" aria-label="เต็มจอ" title="เต็มจอ (F)">${ICON.fs}</button>
       </div>
       <nav class="chips" aria-label="ขั้นตอนในคลิป">
@@ -195,10 +201,10 @@ window.Manual = window.Manual || {};
         ${SEGS.map(s => `<button class="chip" type="button" data-i="${s.i}"><b>${fmt(s.start)}</b>${esc(s.label)}</button>`).join('')}
       </nav>
       <div class="player-foot">
-        <label><input type="checkbox" data-act="mine"> เล่นเฉพาะขั้นของบทบาทฉัน</label>
-        <button class="link" type="button" data-act="copy">${ICON.link} คัดลอกลิงก์ช่วงนี้</button>
-        <button class="link" type="button" data-act="vtt">${ICON.dl} คำบรรยาย .vtt</button>
-        <span class="keys">คีย์ลัด: Space ← → , . C V F 1–9</span>
+        ${MIXED ? '<label><input type="checkbox" data-act="mine"> เล่นเฉพาะขั้นของบทบาทฉัน</label>' : ''}
+        <button class="link" type="button" data-act="copy" title="คัดลอกลิงก์ที่เปิดคลิปนี้ตรงเวลาที่ดูอยู่ ส่งให้เพื่อนร่วมงานได้">${ICON.link} คัดลอกลิงก์ช่วงนี้</button>
+        ${IS_VIDEO ? '' : `<button class="link" type="button" data-act="vtt">${ICON.dl} คำบรรยาย .vtt</button>`}
+        <span class="keys">คีย์ลัด: Space เล่น/หยุด · ← → 5 วินาที · , . ขั้นตอน · ${IS_VIDEO ? 'M เสียง' : 'C V'} · F เต็มจอ</span>
       </div>`;
     const q = s => root.querySelector(s);
     const stage = q('.stage'), cv = q('canvas'), track = q('.track');
@@ -221,8 +227,16 @@ window.Manual = window.Manual || {};
       stage.insertAdjacentHTML('beforeend', '<span class="demo-tag" aria-hidden="true">วิดีโอสาธิต<span> · อยู่ระหว่างพัฒนา</span></span>');
       // วิดีโอมีคำบรรยายฝังในภาพอยู่แล้ว → ปิดคำบรรยายซ้อน · ปุ่มเสียงใช้เปิด/ปิดเสียงวิดีโอแทนเสียงสังเคราะห์
       P.captions = false; q('[data-act=cc]').hidden = true;
-      const vb = q('[data-act=tts]'); vb.setAttribute('aria-label', 'เปิด/ปิดเสียง'); vb.title = 'เปิด/ปิดเสียง (V)';
+      const vb = q('[data-act=tts]'); vb.setAttribute('aria-label', 'เปิด/ปิดเสียง'); vb.title = 'เปิด/ปิดเสียง (M)';
+      // ระดับเสียง: เลื่อนแถบปรับได้ จำค่าไว้ใช้ทุกคลิป · ลากไปสุดซ้าย = ปิดเสียง
+      const vr = q('.vol-range'); vr.hidden = false;
+      vid.volume = clamp(+store.get('vol', 1) || 1, 0.05, 1);
+      vr.addEventListener('input', () => {
+        const v = +vr.value; vid.volume = Math.max(v, 0.05); vid.muted = v === 0;
+        if (v > 0) store.set('vol', v); syncButtons();
+      });
       vid.addEventListener('ended', () => pause());
+      vid.addEventListener('volumechange', () => syncButtons());
       // ให้สถานะปุ่มตามวิดีโอจริงเสมอ: ถ้าเบราว์เซอร์หยุดวิดีโอเอง (แท็บพื้นหลัง ปุ่มสื่อของเครื่อง ฯลฯ) ปุ่มต้องกลับเป็น "เล่น"
       vid.addEventListener('pause', () => { if (P.playing && !vid.seeking && !reloading) { P.playing = false; syncButtons(); } });
       vid.addEventListener('playing', () => { clearTimeout(watch); if (!P.playing) { P.playing = true; syncButtons(); } });
@@ -459,8 +473,16 @@ window.Manual = window.Manual || {};
       const tb = q('[data-act=toggle]'); tb.innerHTML = P.playing ? ICON.pause : ICON.play; tb.setAttribute('aria-label', P.playing ? 'หยุดชั่วคราว' : 'เล่น');
       root.classList.toggle('no-cc', !P.captions);
       const cc = q('[data-act=cc]'); cc.innerHTML = ICON.cc + (P.captions ? ' คำบรรยาย เปิด' : ' คำบรรยาย ปิด'); cc.setAttribute('aria-pressed', String(P.captions));
-      q('[data-act=tts]').setAttribute('aria-pressed', String(vid ? !vid.muted : P.tts));
-      q('[data-act=mine]').checked = P.mineOnly;
+      const vb = q('[data-act=tts]');
+      vb.setAttribute('aria-pressed', String(vid ? !vid.muted : P.tts));
+      if (vid) {
+        const v = vid.muted ? 0 : vid.volume, vr = q('.vol-range');
+        vb.innerHTML = v === 0 ? ICON.voiceOff : v < 0.5 ? ICON.voiceLow : ICON.voice;
+        vb.setAttribute('aria-label', vid.muted ? 'เปิดเสียง' : 'ปิดเสียง');
+        if (document.activeElement !== vr) vr.value = String(v);
+        vr.style.setProperty('--v', v * 100 + '%'); vr.setAttribute('aria-valuetext', Math.round(v * 100) + '%');
+      }
+      const mineBox = q('[data-act=mine]'); if (mineBox) mineBox.checked = P.mineOnly;
     }
     function play() {
       if (P.t >= TOTAL - .05 || (vid && vid.ended)) P.t = 0;
@@ -505,7 +527,11 @@ window.Manual = window.Manual || {};
       else if (a === 'next') stepBy(1);
       else if (a === 'cc') { P.captions = !P.captions; store.set('cc', P.captions); syncButtons(); }
       else if (a === 'tts') {
-        if (vid) { vid.muted = !vid.muted; syncButtons(); return toast(vid.muted ? 'ปิดเสียงวิดีโอ' : 'เปิดเสียงวิดีโอ'); }
+        if (vid) {
+          vid.muted = !vid.muted;
+          if (!vid.muted && vid.volume < 0.06) vid.volume = clamp(+store.get('vol', 1) || 1, 0.05, 1);   // เปิดเสียงหลังลากแถบไปสุด → กลับระดับเดิม
+          syncButtons(); return toast(vid.muted ? 'ปิดเสียงวิดีโอ' : 'เปิดเสียงวิดีโอ ' + Math.round(vid.volume * 100) + '%');
+        }
         if (!('speechSynthesis' in window)) return toast('เบราว์เซอร์นี้ไม่รองรับเสียงสังเคราะห์');
         P.tts = !P.tts; store.set('tts', P.tts); syncButtons(); speak();
         toast(P.tts ? 'เปิดเสียงสังเคราะห์ (ใช้เฉพาะขั้นที่ไม่มีไฟล์เสียง)' : 'ปิดเสียงสังเคราะห์');
@@ -514,7 +540,7 @@ window.Manual = window.Manual || {};
       else if (a === 'copy') copyLink();
       else if (a === 'vtt') downloadVTT();
     });
-    q('[data-act=mine]').addEventListener('change', e => { P.mineOnly = e.target.checked; store.set('mineOnly', P.mineOnly); });
+    if (MIXED) q('[data-act=mine]').addEventListener('change', e => { P.mineOnly = e.target.checked; store.set('mineOnly', P.mineOnly); });
     q('.chips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) { stepTo(+c.dataset.i); if (!isPlaying()) play(); } });
     q('.rate').addEventListener('change', e => {
       P.rate = +e.target.value; store.set('rate', P.rate);
@@ -548,7 +574,7 @@ window.Manual = window.Manual || {};
       else if (k === '.') stepBy(1);
       else if (k === ',') stepBy(-1);
       else if (k === 'c' && !vid) q('[data-act=cc]').click();
-      else if (k === 'v') q('[data-act=tts]').click();
+      else if (k === 'v' || (k === 'm' && vid)) q('[data-act=tts]').click();
       else if (k === 'f') q('[data-act=fs]').click();
       else if (/^[1-9]$/.test(k)) stepTo(+k - 1);
     });
@@ -600,7 +626,7 @@ window.Manual = window.Manual || {};
         chipOf(s.i).classList.toggle('dim', !ok); chipOf(s.i).classList.toggle('mine', M.Role.mine(s.roles, role));
         q(`.mk[data-i="${s.i}"]`).classList.toggle('dim', !ok);
       });
-      const mine = q('[data-act=mine]'); mine.disabled = role === 'all'; mine.parentElement.classList.toggle('off', role === 'all');
+      const mine = q('[data-act=mine]'); if (mine) { mine.disabled = role === 'all'; mine.parentElement.classList.toggle('off', role === 'all'); }
     }
 
     syncButtons(); update(); readHash();
