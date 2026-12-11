@@ -2057,3 +2057,13 @@ details.faq>p{margin:0;padding:12px 16px 14px 50px;color:#3b5372}
 .dl-btn.qr svg{width:17px;height:17px}
 .dl-btn.qr:hover,.dl-btn.qr[aria-expanded=true]{background:linear-gradient(135deg,#0c2c5c,#1a69bd);color:#fff;border-color:#1a69bd}
 .dl-pop .dl-qr{width:136px}
+
+/* หน้าปกคู่มือใหญ่ขึ้น (จอใหญ่ดูชัด) */
+.dl-card{grid-template-columns:92px minmax(0,1fr);column-gap:16px}
+.dl-cover{width:92px}
+.dl-cover-band{padding:5px 0 18px;font-size:8px}
+.dl-cover-art{width:56px;height:56px;margin-top:-14px;border-width:2.5px}
+.dl-cover-art svg{width:30px;height:30px}
+.dl-cover-lines{gap:4px;margin-top:10px}
+.dl-cover-pdf{bottom:11px;font-size:9.5px}
+@media(max-width:600px){.dl-card{grid-template-columns:74px minmax(0,1fr);column-gap:13px}.dl-cover{width:74px}.dl-cover-art{width:46px;height:46px;margin-top:-12px}}
