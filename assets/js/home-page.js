@@ -489,7 +489,7 @@
     if (!items.length) return '';
     const [phase, name] = g.title.split(' · ');
     return `<section class="tf-group" data-group="${g.id}" style="--n:${items.length}" aria-label="${esc(g.title)}">
-      <header class="tf-head"><span class="tf-idx" aria-hidden="true">${String(groupIndex + 1).padStart(2, '0')}</span><h2><small>${esc(phase)}</small>${esc(name || phase)}</h2></header>
+      <header class="tf-head"><span class="tf-idx" aria-hidden="true">${String(groupIndex + 1).padStart(2, '0')}</span><h2><small>${esc(phase)}</small><span>${esc(name || phase).replace(/(\S+\/\S+)/g, '<span class="nw">$1</span>')}</span></h2></header>
       <div class="tf-cards">${items.map(c => {
         const ready = (M.READY || []).includes(c.id), img = (M.CHAPTER_IMG || {})[c.id];
         return `<a class="tf-card ${ready ? 'is-ready' : 'is-draft'}" href="${chapterUrl(c.id)}" data-roles="${c.roles.join(' ')}">

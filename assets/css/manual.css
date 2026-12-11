@@ -2134,3 +2134,6 @@ details.faq>p{margin:0;padding:12px 16px 14px 50px;color:#3b5372}
 .phase:not(.is-on) .phase-steps a{background:#eef4fb;color:#43648c}
 .phase:not(.is-on) .phase-steps a:hover{background:var(--accent);color:#fff}
 .phase-head{padding-bottom:9px}
+
+/* ไม่ตัดบรรทัดกลางคำคู่ เช่น ส่งต่อ/จำหน่าย */
+.tf-head h2 .nw{white-space:nowrap}

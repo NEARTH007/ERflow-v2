@@ -120,7 +120,7 @@ window.Manual = window.Manual || {};
     quality: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="6" y="11" width="3" height="6" rx="1"/><rect x="11" y="7" width="3" height="10" rx="1"/><rect x="16" y="13" width="3" height="4" rx="1"/></svg>',
     admin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>',
   };
-  // หมวดตาม 4 ช่วงงานของ ER Paperless ใช้ไอคอนชุดเดิม
+  // หมวดตาม 3 ช่วงงานของ ER Paperless ใช้ไอคอนชุดเดิม
   M.GROUP_SVG.triage = M.GROUP_SVG.patient;
   M.GROUP_SVG.doctor = M.GROUP_SVG.assessment;
   M.GROUP_SVG.nurse = M.GROUP_SVG.treatment;

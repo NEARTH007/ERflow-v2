@@ -4,7 +4,7 @@ window.Manual = window.Manual || {};
 Manual.GROUPS = [
   { id: 'triage', title: 'ช่วงที่ 1 · คัดกรอง' },
   { id: 'doctor', title: 'ช่วงที่ 2 · แพทย์ตรวจและสั่งการรักษา' },
-  { id: 'nurse', title: 'ช่วงที่ 3–4 · พยาบาล ER และออกจาก ER' },
+  { id: 'nurse', title: 'ช่วงที่ 3 · พยาบาล ER และส่งต่อ/จำหน่าย' },
 ];
 
 Manual.CHAPTERS = [
