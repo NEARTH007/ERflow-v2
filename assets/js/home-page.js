@@ -435,8 +435,9 @@
     // QR รายเล่มต้องเปิดได้ทุกเครื่อง: ใช้ลิงก์ Drive ของไฟล์ (d.drive) ถ้ามี หรือลิงก์ไฟล์บนเว็บจริง (GitHub Pages)
     // เปิดจากเครื่องตัวเอง/วง LAN (127.x, 10.x, 192.168.x, file:) มือถือคนอื่นเข้าไม่ได้ → ไม่แสดงปุ่ม QR รายเล่ม
     const localHost = location.protocol === 'file:' || /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[::1\])/.test(location.hostname);
-    const qrUrl = d => !canQr ? '' : d.drive || (localHost ? '' : new URL(d.file, location.href).href);
-    list.innerHTML = docs.map(d => { const perFileQr = !!qrUrl(d); return `
+    // ลำดับ: ลิงก์ Drive ของไฟล์ → ไฟล์บนเว็บจริง (SITE_URL หรือโฮสต์สาธารณะ) → โฟลเดอร์ Drive (เปิดได้เสมอ)
+    const qrUrl = d => d.drive || (M.SITE_URL ? new URL(d.file, M.SITE_URL).href : !localHost ? new URL(d.file, location.href).href : M.DOCS_FOLDER || '');
+    list.innerHTML = docs.map(d => { const perFileQr = canQr && !!qrUrl(d), viaFolder = qrUrl(d) === M.DOCS_FOLDER; return `
       <article class="dl-card tone-${esc(d.tone || 'blue')}" data-roles="${esc((d.roles || []).join(' '))}" data-doc="${esc(d.id)}">
         <div class="dl-cover" aria-hidden="true">
           <span class="dl-cover-band">HOSxP ER</span>
@@ -455,7 +456,7 @@
           <a class="dl-btn ghost" href="${esc(d.file)}" target="_blank" rel="noopener">เปิดอ่าน</a>
           ${perFileQr ? `<button class="dl-btn icon" type="button" data-qr aria-expanded="false" aria-label="QR สำหรับ${esc(d.title)}" title="QR ของเล่มนี้">${ICON_QR}</button>` : ''}
         </div>
-        ${perFileQr ? `<div class="dl-pop" hidden><div class="dl-qr"></div><p>สแกนเพื่อเปิดเล่มนี้<b>${esc(d.title)}</b></p><button class="dl-pop-x" type="button" data-qr-close aria-label="ปิด QR">✕</button></div>` : ''}
+        ${perFileQr ? `<div class="dl-pop" hidden><div class="dl-qr"></div><p>${viaFolder ? 'สแกนเปิดโฟลเดอร์คู่มือ แล้วแตะเล่มนี้' : 'สแกนเพื่อเปิดเล่มนี้'}<b>${esc(d.title)}</b></p><button class="dl-pop-x" type="button" data-qr-close aria-label="ปิด QR">✕</button></div>` : ''}
       </article>`; }).join('');
     $('#dlCount').textContent = docs.length;
     const link = $('#dlDriveLink'), box = $('#dlDriveQr');

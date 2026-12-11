@@ -62,3 +62,5 @@ Manual.DOCS = [
 /** โฟลเดอร์รวมคู่มือบน Google Drive (QR หลักบนหน้าแรก) */
 Manual.DOCS_FOLDER = 'https://drive.google.com/drive/folders/13dc9On9xgXDE_Jv_l6woKfzIJRQaA7Ue?usp=sharing';
 Manual.DOCS_DATE = '8 ธ.ค. 2569';
+/** ที่อยู่เว็บจริง เช่น 'https://<ชื่อผู้ใช้>.github.io/ERflow-v2/' — ใส่แล้ว QR รายเล่มชี้ไฟล์บนเว็บ แม้เปิดจากเครื่องตัวเอง */
+Manual.SITE_URL = '';
