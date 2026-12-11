@@ -431,6 +431,7 @@
     const ICON_DL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     const ICON_QR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM14 18.5h2M18.5 14H20" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
     const ICON_GEAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="6.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-dasharray="2.6 2.4"/></svg>';
+    const ICON_PHONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
     const canQr = typeof M.qrSvg === 'function';
     // QR รายเล่มต้องเปิดได้ทุกเครื่อง: ใช้ลิงก์ Drive ของไฟล์ (d.drive) ถ้ามี หรือลิงก์ไฟล์บนเว็บจริง (GitHub Pages)
     // เปิดจากเครื่องตัวเอง/วง LAN (127.x, 10.x, 192.168.x, file:) มือถือคนอื่นเข้าไม่ได้ → ไม่แสดงปุ่ม QR รายเล่ม
@@ -452,10 +453,11 @@
           <span class="dl-meta">${d.pages} หน้า · ${esc(d.size)}</span>
         </div>
         <div class="dl-actions">
-          <a class="dl-btn" href="${esc(d.file)}" download="${esc(d.name)}">${ICON_DL}ดาวน์โหลด</a>
+          <a class="dl-btn dl-get" href="${esc(d.file)}" download="${esc(d.name)}">${ICON_DL}ดาวน์โหลด</a>
           <a class="dl-btn ghost" href="${esc(d.file)}" target="_blank" rel="noopener">เปิดอ่าน</a>
           ${perFileQr ? `<button class="dl-btn icon" type="button" data-qr aria-expanded="false" aria-label="QR สำหรับ${esc(d.title)}" title="QR ของเล่มนี้">${ICON_QR}</button>` : ''}
         </div>
+        ${perFileQr ? `<figure class="dl-card-qr"><div class="dl-qr">${M.qrSvg(qrUrl(d), { label: `QR ดาวน์โหลด${d.title}` })}</div><figcaption>${ICON_PHONE}${viaFolder ? 'สแกนเปิดโฟลเดอร์' : 'สแกนโหลด'}</figcaption></figure>` : ''}
         ${perFileQr ? `<div class="dl-pop" hidden><div class="dl-qr"></div><p>${viaFolder ? 'สแกนเปิดโฟลเดอร์คู่มือ แล้วแตะเล่มนี้' : 'สแกนเพื่อดาวน์โหลดเล่มนี้'}<b>${esc(d.title)}</b></p><button class="dl-pop-x" type="button" data-qr-close aria-label="ปิด QR">✕</button></div>` : ''}
       </article>`; }).join('');
     $('#dlCount').textContent = docs.length;
