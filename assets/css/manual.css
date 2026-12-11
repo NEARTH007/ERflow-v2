@@ -2238,3 +2238,10 @@ details.faq>p{margin:0;padding:12px 16px 14px 50px;color:#3b5372}
 .sf-org-link:hover{text-decoration:underline}
 .sf-org+.sf-note{margin-top:14px}
 @media print{.side-org{display:none}}
+.sf-org-logo{width:48px;height:48px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(18,55,104,.14);flex:none}
+.so-by{display:flex;align-items:center;gap:7px}
+.so-by img{width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(18,55,104,.18)}
+.sf-org-logo{padding:4px;box-sizing:border-box;width:52px;height:52px}
+.so-by img{padding:1.5px;box-sizing:border-box;width:22px;height:22px}
+.sf-org-link{white-space:nowrap}
+@media(max-width:520px){.sf-org-link{display:none}}  /* จอแคบ: มีปุ่มศูนย์ช่วยเหลืออยู่แล้วด้านบน */
