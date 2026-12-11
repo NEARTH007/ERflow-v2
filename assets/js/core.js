@@ -127,6 +127,9 @@ window.Manual = window.Manual || {};
   M.GROUP_ICON = M.GROUP_SVG;
   /** รูปประจำบทบาท (ใช้ทั้งเมนูข้างและหน้าแรก) */
   M.ROLE_IMG = { er_nurse: 'assets/images/roles/er_nurse.png', er_doctor: 'assets/images/roles/er_doctor.png', er_nurse_triage: 'assets/images/roles/er_nurse_triage.jpg' };
+  /** ศูนย์ช่วยเหลือของบริษัท (ใช้ทั้งเมนูข้างและส่วนท้าย) */
+  M.HELP_URL = 'https://hosxp.net/wordpress/';
+  const HELP_IC = '<svg class="help-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="17.1" r="1.1" fill="currentColor"/></svg>';
   M.shell = function ({ currentId } = {}) {
     Role.init();
     const side = $('#sidebar');
@@ -145,7 +148,8 @@ window.Manual = window.Manual || {};
         const [phase, name] = g.title.split(' · ');
         return `<div class="nav-group" data-group="${g.id}"><button class="ng-head g${gi % 7}" type="button" aria-expanded="true" aria-label="${esc(g.title)}"><span class="ng-idx" aria-hidden="true">${String(gi + 1).padStart(2, '0')}</span><span class="ng-t"><small>${esc(phase)}</small><span>${esc(name || phase).replace(/(\S+\/\S+)/g, '<span class="nw">$1</span>')}</span></span><span class="ng-chev" aria-hidden="true"></span></button><ul>${items.map(c =>
           `<li data-roles="${c.roles.join(' ')}" class="${(M.READY || []).includes(c.id) ? 'is-ready' : 'is-draft'}"><a href="${chapterUrl(c.id)}" ${c.id === currentId ? 'aria-current="page"' : ''}><span class="nv-num" title="บทที่ ${c.num}">${c.num}</span><span class="nv-t">${esc(c.title)}</span>${(M.READY || []).includes(c.id) ? '' : '<span class="nv-soon">เร็ว ๆ นี้</span>'}</a></li>`).join('')}</ul></div>`;
-      }).join('')}</nav>`;
+      }).join('')}</nav>
+      <div class="side-org"><a class="so-help" href="${M.HELP_URL}" target="_blank" rel="noopener">${HELP_IC}<span><b>ศูนย์ช่วยเหลือ HOSxP</b><small>hosxp.net · เปิดในแท็บใหม่</small></span><i aria-hidden="true">↗</i></a><p class="so-by">© Bangkok Medical Software</p></div>`;
     $$('.role-pick [data-role]').forEach(b => b.addEventListener('click', () => {
       const r = b.dataset.role;
       // กดบทบาทย่อยที่เลือกอยู่ซ้ำ = กลับไปพยาบาล ER
@@ -241,8 +245,9 @@ window.Manual = window.Manual || {};
           <div class="sf-brand"><b>คู่มือการใช้งาน HOSxP ER</b><span>คู่มือแอปห้องฉุกเฉิน สำหรับพยาบาล แพทย์ และเจ้าหน้าที่ ER</span>
             <span class="sf-progress"><i style="width:${Math.round(ready / total * 100)}%"></i></span><small>เนื้อหาพร้อมใช้ ${ready} จาก ${total} บท · อัปเดตล่าสุด ${M.UPDATED || '-'}</small></div>
           <nav class="sf-links" aria-label="ลิงก์ส่วนท้าย"><b>ไปที่</b><a href="index.html">หน้าแรก</a><a href="index.html#patient-journey">เส้นทางผู้ป่วย</a><a href="index.html#manuals">คู่มือ PDF</a><a href="index.html#tocTitle">สารบัญทั้งหมด</a></nav>
-          <div class="sf-help"><b>ต้องการความช่วยเหลือ</b><span>พบปัญหาการใช้งานหรือเนื้อหาไม่ตรงกับหน้าจอจริง แจ้งผู้ดูแลระบบ HOSxP ของโรงพยาบาล</span><button type="button" class="sf-top-btn">↑ กลับขึ้นด้านบน</button></div>
+          <div class="sf-help"><b>ต้องการความช่วยเหลือ</b><span>ดูข่าวสารและวิธีใช้งานเพิ่มเติมที่ศูนย์ช่วยเหลือ HOSxP หรือแจ้งผู้ดูแลระบบ HOSxP ของโรงพยาบาล</span><div class="sf-help-btns"><a class="sf-help-link" href="${M.HELP_URL}" target="_blank" rel="noopener">${HELP_IC}ศูนย์ช่วยเหลือ HOSxP <span aria-hidden="true">↗</span></a><button type="button" class="sf-top-btn">↑ กลับขึ้นด้านบน</button></div></div>
         </div>
+        <div class="sf-org"><span class="sf-org-mark" aria-hidden="true">BMS</span><span class="sf-org-t"><small>พัฒนาระบบ HOSxP โดย</small><b>Bangkok Medical Software</b></span><a class="sf-org-link" href="${M.HELP_URL}" target="_blank" rel="noopener">hosxp.net <span aria-hidden="true">↗</span></a></div>
         <p class="sf-note">ฉบับทดลอง · อยู่ระหว่างพัฒนา — วิดีโอและภาพหน้าจอในคู่มือนี้เป็นการสาธิตจากระบบตัวอย่าง หน้าจอและขั้นตอนจริงอาจแตกต่างไปตามเวอร์ชันและการตั้งค่าของแต่ละโรงพยาบาล</p>`;
       main.appendChild(foot);
       $('.sf-top-btn', foot).addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
