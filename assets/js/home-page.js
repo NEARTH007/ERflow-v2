@@ -483,14 +483,24 @@
   })();
 
   /* ---------- การ์ดบทแยกหมวด ---------- */
-  $('#groups').innerHTML = M.GROUPS.map((g, groupIndex) => {
+  // เรียงเป็นแถวตามลำดับงาน (ช่วงที่ 1 → 2 → 3) ความกว้างแต่ละช่วงตามจำนวนบท (--n) · จอแคบเรียงลงล่าง
+  $('#groups').innerHTML = `<div class="tf" style="--total:${M.CHAPTERS.length}">${M.GROUPS.map((g, groupIndex) => {
     const items = M.CHAPTERS.filter(c => c.group === g.id);
     if (!items.length) return '';
-    return `<section class="group" data-group="${g.id}"><div class="group-heading"><span class="group-index" aria-hidden="true">${String(groupIndex + 1).padStart(2, '0')}</span><h2>${esc(g.title)}</h2><span class="group-count">${items.length} บท</span></div><div class="cards">${items.map(c => `
-      <a class="ch-card ${(M.READY || []).includes(c.id) ? 'is-ready' : 'is-draft'}" href="${chapterUrl(c.id)}" data-roles="${c.roles.join(' ')}">
-        <span class="num">บทที่ ${c.num}</span><span class="status-badge">${(M.READY || []).includes(c.id) ? 'พร้อมใช้' : 'กำลังจัดทำ'}</span>${c.hasClip ? '<span class="clip-badge">▶ มีคลิป</span>' : ''}
-        <strong>${esc(c.title)}</strong><small>${esc(c.summary)}</small></a>`).join('')}</div></section>`;
-  }).join('');
+    const [phase, name] = g.title.split(' · ');
+    return `<section class="tf-group" data-group="${g.id}" style="--n:${items.length}" aria-label="${esc(g.title)}">
+      <header class="tf-head"><span class="tf-idx" aria-hidden="true">${String(groupIndex + 1).padStart(2, '0')}</span><h2><small>${esc(phase)}</small>${esc(name || phase)}</h2></header>
+      <div class="tf-cards">${items.map(c => {
+        const ready = (M.READY || []).includes(c.id), img = (M.CHAPTER_IMG || {})[c.id];
+        return `<a class="tf-card ${ready ? 'is-ready' : 'is-draft'}" href="${chapterUrl(c.id)}" data-roles="${c.roles.join(' ')}">
+          ${img ? `<span class="tf-thumb"><img src="${esc(img)}" alt="" loading="lazy"></span>` : ''}
+          <span class="tf-body">
+            <span class="tf-tags"><span class="tf-num">บทที่ ${c.num}</span><span class="tf-status">${ready ? 'พร้อมใช้' : 'กำลังจัดทำ'}</span>${c.hasClip ? '<span class="tf-clip">▶ มีคลิป</span>' : ''}<span class="tf-mine">สำหรับคุณ</span></span>
+            <strong>${esc(c.title)}</strong><small>${esc(c.summary)}</small>
+            <span class="tf-go">${ready ? 'เปิดบทนี้' : 'ดูโครงร่าง'} <span aria-hidden="true">→</span></span>
+          </span></a>`;
+      }).join('')}</div></section>`;
+  }).join('')}</div>`;
 
   /* ---------- ตอบสนองบทบาท ---------- */
   Role.on(role => {
@@ -498,12 +508,13 @@
     $$('.role-card').forEach(b => { const on = b.dataset.role === role || b.dataset.role === parent; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; });
     syncRoleVideos(role);
     let shown = 0;
-    $$('.ch-card').forEach(a => { const roles = a.dataset.roles.split(' '), ok = Role.match(roles, role); a.hidden = !ok; if (ok) shown++; a.classList.toggle('for-you', Role.mine(roles, role)); });
+    $$('.tf-card').forEach(a => { const roles = a.dataset.roles.split(' '), ok = Role.match(roles, role); a.hidden = !ok; if (ok) shown++; a.classList.toggle('for-you', Role.mine(roles, role)); });
     $$('.rd-card').forEach(a => { a.hidden = !Role.match(a.dataset.roles.split(' '), role); });
     $$('.dl-card').forEach(c => c.classList.toggle('for-you', Role.mine(c.dataset.roles.split(' ').filter(Boolean), role)));   // เล่มของบทบาทนี้ขึ้นก่อน
-    $$('.group').forEach(g => {
-      const visible = $$('.ch-card', g).filter(a => !a.hidden).length;
+    $$('.tf-group').forEach(g => {
+      const visible = $$('.tf-card', g).filter(a => !a.hidden).length;
       g.hidden = visible === 0;
+      g.style.setProperty('--n', Math.max(1, visible));          // ช่วงกว้างตามจำนวนบทที่แสดงจริง
       const count = $('.group-count', g);
       if (count) count.textContent = `${visible} บท`;
     });
