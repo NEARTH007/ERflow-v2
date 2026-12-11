@@ -1,4 +1,4 @@
-/* บทที่ 10 · คิวคัดกรอง — วิดีโอ media/triage-queue/clip.mp4 (1:58) */
+/* บทที่ 1 · คิวคัดกรอง — วิดีโอ media/triage-queue/clip.mp4 (1:58) */
 window.Manual = window.Manual || {};
 (function () {
   const F = [0.005, 0.005, 0.99, 0.99];            // จุดเน้นภาพนิ่ง = ทั้งภาพ
@@ -7,7 +7,7 @@ window.Manual = window.Manual || {};
   Manual.chapterData = Manual.chapterData || {};
   Manual.chapterData['triage-queue'] = {
     scene: {
-      id: 'triage-queue', rev: '2', base: 'media/triage-queue/', brand: 'BMS ER Paperless', num: 10,
+      id: 'triage-queue', rev: '2', base: 'media/triage-queue/', brand: 'BMS ER Paperless', num: 1,
       title: 'คิวคัดกรอง', video: { current: true, src: 'clip.mp4', poster: 'screens/poster.jpg' },
       intro: { duration: 11 }, outro: { duration: 0 },
       segments: [

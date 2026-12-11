@@ -1,4 +1,4 @@
-/* บทที่ 30 · พยาบาล ER — วิดีโอ media/er-nurse/clip.mp4 (4:38) */
+/* บทที่ 4 · พยาบาล ER — วิดีโอ media/er-nurse/clip.mp4 (4:38) */
 window.Manual = window.Manual || {};
 (function () {
   const F = [0.005, 0.005, 0.99, 0.99];
@@ -7,7 +7,7 @@ window.Manual = window.Manual || {};
   Manual.chapterData = Manual.chapterData || {};
   Manual.chapterData['er-nurse'] = {
     scene: {
-      id: 'er-nurse', rev: '2', base: 'media/er-nurse/', brand: 'BMS ER Paperless', num: 30,
+      id: 'er-nurse', rev: '2', base: 'media/er-nurse/', brand: 'BMS ER Paperless', num: 4,
       title: 'พยาบาล ER: รับคำสั่ง ให้ยา สังเกตอาการ ส่งต่อ', video: { current: true, src: 'clip.mp4', poster: 'screens/poster.jpg' },
       intro: { duration: 38 }, outro: { duration: 0 },
       segments: [

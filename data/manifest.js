@@ -8,10 +8,10 @@ Manual.GROUPS = [
 ];
 
 Manual.CHAPTERS = [
-  { id: 'triage-queue', num: 10, group: 'triage', roles: ['er_nurse_triage'], hasClip: true, title: 'คิวคัดกรอง: เปิดคิว → คัดกรอง → ส่งตรวจ', summary: 'ดูคิว ตรวจทานข้อมูลลงทะเบียน วัดสัญญาณชีพ ให้ระดับ ESI แล้วส่งเข้าคิวแพทย์' },
-  { id: 'triage', num: 11, group: 'triage', roles: ['er_nurse_triage'], hasClip: true, title: 'คัดกรองผู้ป่วย 3 ราย ไม่มีกระดาษสักแผ่น', summary: 'อ่านบัตร เล่าอาการให้ AI เติมฟอร์ม Fast track ระดับ ESI และส่งตรวจ' },
-  { id: 'doctor', num: 20, group: 'doctor', roles: ['er_doctor'], hasClip: true, title: 'แพทย์ ER: ตรวจ สั่ง วินิจฉัย ในหน้าเดียว', summary: 'สรุปเคส ประวัติและตรวจร่างกาย สั่งการรักษาด้วย Standing Order และวินิจฉัยด้วย AI' },
-  { id: 'er-nurse', num: 30, group: 'nurse', roles: ['er_nurse'], hasClip: true, title: 'พยาบาล ER: รับคำสั่ง ให้ยา สังเกตอาการ ส่งต่อ', summary: 'รับคำสั่งแพทย์ บันทึกการให้ยา ติดตามรอบสังเกตอาการ และส่งต่อแบบ SBAR' },
+  { id: 'triage-queue', num: 1, group: 'triage', roles: ['er_nurse_triage'], hasClip: true, title: 'คิวคัดกรอง: เปิดคิว → คัดกรอง → ส่งตรวจ', summary: 'ดูคิว ตรวจทานข้อมูลลงทะเบียน วัดสัญญาณชีพ ให้ระดับ ESI แล้วส่งเข้าคิวแพทย์' },
+  { id: 'triage', num: 2, group: 'triage', roles: ['er_nurse_triage'], hasClip: true, title: 'คัดกรองผู้ป่วย 3 ราย ไม่มีกระดาษสักแผ่น', summary: 'อ่านบัตร เล่าอาการให้ AI เติมฟอร์ม Fast track ระดับ ESI และส่งตรวจ' },
+  { id: 'doctor', num: 3, group: 'doctor', roles: ['er_doctor'], hasClip: true, title: 'แพทย์ ER: ตรวจ สั่ง วินิจฉัย ในหน้าเดียว', summary: 'สรุปเคส ประวัติและตรวจร่างกาย สั่งการรักษาด้วย Standing Order และวินิจฉัยด้วย AI' },
+  { id: 'er-nurse', num: 4, group: 'nurse', roles: ['er_nurse'], hasClip: true, title: 'พยาบาล ER: รับคำสั่ง ให้ยา สังเกตอาการ ส่งต่อ', summary: 'รับคำสั่งแพทย์ บันทึกการให้ยา ติดตามรอบสังเกตอาการ และส่งต่อแบบ SBAR' },
 ];
 
 Manual.PHASES = [

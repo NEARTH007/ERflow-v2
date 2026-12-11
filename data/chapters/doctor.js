@@ -1,4 +1,4 @@
-/* บทที่ 20 · แพทย์ ER — วิดีโอ media/doctor/clip.mp4 (4:54) */
+/* บทที่ 3 · แพทย์ ER — วิดีโอ media/doctor/clip.mp4 (4:54) */
 window.Manual = window.Manual || {};
 (function () {
   const F = [0.005, 0.005, 0.99, 0.99];
@@ -7,7 +7,7 @@ window.Manual = window.Manual || {};
   Manual.chapterData = Manual.chapterData || {};
   Manual.chapterData['doctor'] = {
     scene: {
-      id: 'doctor', rev: '2', base: 'media/doctor/', brand: 'BMS ER Paperless', num: 20,
+      id: 'doctor', rev: '2', base: 'media/doctor/', brand: 'BMS ER Paperless', num: 3,
       title: 'แพทย์ ER: ตรวจ สั่ง วินิจฉัย', video: { current: true, src: 'clip.mp4', poster: 'screens/poster.jpg' },
       intro: { duration: 38 }, outro: { duration: 0 },
       segments: [

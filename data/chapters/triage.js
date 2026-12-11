@@ -1,4 +1,4 @@
-/* บทที่ 11 · คัดกรองผู้ป่วย 3 ราย — วิดีโอ media/triage/clip.mp4 (4:48) */
+/* บทที่ 2 · คัดกรองผู้ป่วย 3 ราย — วิดีโอ media/triage/clip.mp4 (4:48) */
 window.Manual = window.Manual || {};
 (function () {
   const F = [0.005, 0.005, 0.99, 0.99];
@@ -7,7 +7,7 @@ window.Manual = window.Manual || {};
   Manual.chapterData = Manual.chapterData || {};
   Manual.chapterData['triage'] = {
     scene: {
-      id: 'triage', rev: '2', base: 'media/triage/', brand: 'BMS ER Paperless', num: 11,
+      id: 'triage', rev: '2', base: 'media/triage/', brand: 'BMS ER Paperless', num: 2,
       title: 'คัดกรองผู้ป่วย 3 ราย', video: { current: true, src: 'clip.mp4', poster: 'screens/poster.jpg' },
       intro: { duration: 41 }, outro: { duration: 0 },
       segments: [
