@@ -241,14 +241,17 @@ window.Manual = window.Manual || {};
       const foot = document.createElement('footer');
       foot.className = 'site-foot';
       foot.innerHTML = `
-        <div class="sf-top">
-          <div class="sf-brand"><b>คู่มือการใช้งาน HOSxP ER</b><span>คู่มือแอปห้องฉุกเฉิน สำหรับพยาบาล แพทย์ และเจ้าหน้าที่ ER</span>
-            <span class="sf-progress"><i style="width:${Math.round(ready / total * 100)}%"></i></span><small>เนื้อหาพร้อมใช้ ${ready} จาก ${total} บท · อัปเดตล่าสุด ${M.UPDATED || '-'}</small></div>
-          <nav class="sf-links" aria-label="ลิงก์ส่วนท้าย"><b>ไปที่</b><a href="index.html">หน้าแรก</a><a href="index.html#patient-journey">เส้นทางผู้ป่วย</a><a href="index.html#manuals">คู่มือ PDF</a><a href="index.html#tocTitle">สารบัญทั้งหมด</a></nav>
-          <div class="sf-help"><b>ต้องการความช่วยเหลือ</b><span>ดูข่าวสารและวิธีใช้งานเพิ่มเติมที่ศูนย์ช่วยเหลือ HOSxP หรือแจ้งผู้ดูแลระบบ HOSxP ของโรงพยาบาล</span><div class="sf-help-btns"><a class="sf-help-link" href="${M.HELP_URL}" target="_blank" rel="noopener">${HELP_IC}ศูนย์ช่วยเหลือ HOSxP <span aria-hidden="true">↗</span></a><button type="button" class="sf-top-btn">↑ กลับขึ้นด้านบน</button></div></div>
+        <div class="sf2-main">
+          <div class="sf2-brand">
+            <div class="sf2-id"><img class="sf2-logo" src="assets/images/bms-logo.png" alt="โลโก้ Bangkok Medical Software" width="52" height="52"><span><b>คู่มือการใช้งาน HOSxP ER</b><small>โดย Bangkok Medical Software</small></span></div>
+            <p>คู่มือแอปห้องฉุกเฉิน สำหรับพยาบาล แพทย์ และเจ้าหน้าที่ ER</p>
+            <span class="sf-progress"><i style="width:${Math.round(ready / total * 100)}%"></i></span><small class="sf2-stat">เนื้อหาพร้อมใช้ ${ready} จาก ${total} บท · อัปเดตล่าสุด ${M.UPDATED || '-'}</small>
+          </div>
+          <nav class="sf2-links" aria-label="ลิงก์ส่วนท้าย"><b>ไปที่</b><a href="index.html">หน้าแรก</a><a href="index.html#patient-journey">เส้นทางผู้ป่วย</a><a href="index.html#manuals">คู่มือ PDF</a><a href="index.html#tocTitle">สารบัญทั้งหมด</a></nav>
+          <a class="sf2-help" href="${M.HELP_URL}" target="_blank" rel="noopener"><span class="sf2-help-ic">${HELP_IC}</span><span class="sf2-help-t"><b>ศูนย์ช่วยเหลือ HOSxP</b><span>ข่าวสาร ประกาศ และวิธีใช้งานเพิ่มเติม</span></span><em>เปิด hosxp.net <span aria-hidden="true">↗</span></em></a>
         </div>
-        <div class="sf-org"><img class="sf-org-logo" src="assets/images/bms-logo.png" alt="โลโก้ BMS" width="48" height="48"><span class="sf-org-t"><small>พัฒนาระบบ HOSxP โดย</small><b>Bangkok Medical Software</b></span><a class="sf-org-link" href="${M.HELP_URL}" target="_blank" rel="noopener">hosxp.net <span aria-hidden="true">↗</span></a></div>
-        <p class="sf-note">ฉบับทดลอง · อยู่ระหว่างพัฒนา — วิดีโอและภาพหน้าจอในคู่มือนี้เป็นการสาธิตจากระบบตัวอย่าง หน้าจอและขั้นตอนจริงอาจแตกต่างไปตามเวอร์ชันและการตั้งค่าของแต่ละโรงพยาบาล</p>`;
+        <div class="sf2-bar"><span>© Bangkok Medical Software · ฉบับทดลอง อยู่ระหว่างพัฒนา</span><button type="button" class="sf-top-btn">↑ กลับขึ้นด้านบน</button></div>
+        <p class="sf-note">วิดีโอและภาพหน้าจอในคู่มือนี้เป็นการสาธิตจากระบบตัวอย่าง หน้าจอและขั้นตอนจริงอาจแตกต่างไปตามเวอร์ชันและการตั้งค่าของแต่ละโรงพยาบาล · พบปัญหาการใช้งาน แจ้งผู้ดูแลระบบ HOSxP ของโรงพยาบาล</p>`;
       main.appendChild(foot);
       $('.sf-top-btn', foot).addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
     }
