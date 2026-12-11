@@ -228,7 +228,7 @@
   }
 
   /* ---------- สารบัญขวา + scrollspy ---------- */
-  let tocIO;
+  var tocIO;   // var: renderMissing เรียก buildTOC ก่อนถึงบรรทัดนี้ได้
   function buildTOC() {
     const hs = $$('#article h2[id]');
     $('#toc').innerHTML = hs.map(h => { const n = h.querySelector('.h2-n'); const t = h.textContent.replace(n ? n.textContent : '', ''); return `<a href="#${esc(h.id)}" data-id="${esc(h.id)}">${n ? `<b>${esc(n.textContent)}</b>` : ''}${esc(t)}</a>`; }).join('');

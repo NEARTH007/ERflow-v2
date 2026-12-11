@@ -252,6 +252,15 @@ window.Manual = window.Manual || {};
       const t0 = vid.currentTime;
       watch = setTimeout(() => { if (P.playing && Math.abs(vid.currentTime - t0) < .2) recover(); }, 6000);
     }
+    /* ตั้งเวลาวิดีโอเมื่อรู้ข้อมูลไฟล์แล้วเท่านั้น: ถ้ากระโดดกลางไฟล์ตอนวิดีโอยังโหลดหัวไฟล์ไม่เสร็จ (เช่น เปิดลิงก์ #t=1:45)
+       โปรแกรมอย่าง IDM จะตัดคำขอนั้น → วิดีโอ error ค้าง · รอ loadedmetadata แล้วค่อยไปตำแหน่งล่าสุด */
+    let timePending = false;
+    function setVidTime() {
+      if (vid.readyState >= 1) { if (Math.abs(vid.currentTime - P.t) > .05) vid.currentTime = P.t; return; }
+      if (timePending) return;
+      timePending = true;
+      vid.addEventListener('loadedmetadata', () => { timePending = false; if (!reloading) vid.currentTime = P.t; }, { once: true });
+    }
     const FAIL_MSG = 'เล่นวิดีโอไม่ได้ ลองรีเฟรชหน้า (F5) ถ้ายังไม่ได้ ให้ปิดโปรแกรมดาวน์โหลด เช่น IDM สำหรับเว็บนี้';
     function setSource(src, t) {   // เปลี่ยนไฟล์วิดีโอแล้วกลับไปตำแหน่งเดิม เล่นต่อถ้ากำลังเล่น
       reloading = true;   // เปลี่ยน src แล้ววิดีโอจะยิง pause เอง ไม่ใช่ผู้ใช้กดหยุด
@@ -401,7 +410,7 @@ window.Manual = window.Manual || {};
     let last = 0;
     function loop(now) {
       const dt = last ? Math.min(.1, (now - last) / 1000) : 0; last = now;
-      if (vid) { P.t = vid.currentTime || 0; }
+      if (vid && !timePending) { P.t = vid.currentTime || 0; }   // รอตั้งเวลาอยู่ (ลิงก์ #t=) ห้ามดึงเวลา 0 ของวิดีโอมาทับ
       else if (P.playing) {
         const au = audioFor(P.seg);
         if (au && !au.paused && !au.ended) P.t = (P.seg === -1 ? 0 : SEGS[P.seg].start) + au.currentTime;   // เสียงเป็นนาฬิกาหลัก
@@ -490,7 +499,7 @@ window.Manual = window.Manual || {};
       if (vid) {
         if (vid.error) recover(true);
         else {
-          vid.currentTime = P.t; vid.playbackRate = P.rate;
+          setVidTime(); vid.playbackRate = P.rate;
           vid.play().catch(err => {
             if (err && err.name === 'AbortError') return;   // ถูกขัดด้วย pause/โหลดใหม่ เป็นเรื่องปกติ
             P.playing = false; syncButtons(); toast('เล่นวิดีโอไม่ได้ กดเล่นอีกครั้ง');
@@ -508,7 +517,7 @@ window.Manual = window.Manual || {};
     }
     const isPlaying = () => vid ? P.playing && !vid.paused : P.playing;
     const toggle = () => isPlaying() ? pause() : play();
-    function seek(t) { P.t = clamp(t, 0, TOTAL); if (vid) { vid.currentTime = P.t; if (P.playing) armWatch(); } P.seg = -99; P.cue = undefined; update(); }
+    function seek(t) { P.t = clamp(t, 0, TOTAL); if (vid) { setVidTime(); if (P.playing) armWatch(); } P.seg = -99; P.cue = undefined; update(); }
     function stepTo(i) { seek(i < 0 ? 0 : i >= SEGS.length ? OUTRO_START : SEGS[i].start); }
     function stepBy(d) {
       const i = segAt(P.t);
