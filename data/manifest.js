@@ -48,16 +48,16 @@ Manual.UPDATED = '10 ธ.ค. 2569';
 
 /** คู่มือฉบับเต็ม (PDF) — ไฟล์อยู่ใน assets/docs/  ·  roles ว่าง = ทุกบทบาทเห็น ไม่ผูกบทใด
     name = ชื่อไฟล์ตอนดาวน์โหลด, img = ภาพบนหน้าปก (ไม่มี = ไอคอนตั้งค่า)
-    drive = ลิงก์แชร์ของไฟล์นั้นบน Google Drive (ใส่แล้ว QR รายเล่มจะชี้ไป Drive เปิดได้ทุกเครื่อง แม้เปิดเว็บจากเครื่องตัวเอง) */
+    drive = ลิงก์ดาวน์โหลดตรงจาก Google Drive (uc?export=download&id=รหัสไฟล์) — QR รายเล่มสแกนแล้วได้ไฟล์ทันที */
 Manual.DOCS = [
   { id: 'triage', file: 'assets/docs/manual-triage.pdf', name: 'คู่มือพยาบาลคัดกรอง_Triage_ฉบับภาพประกอบ.pdf', roles: ['er_nurse_triage'], chapters: ['triage-queue', 'triage'],
-    who: 'พยาบาลคัดกรอง', title: 'คู่มือพยาบาลคัดกรอง', sub: 'Triage · ฉบับภาพประกอบ', pages: 31, size: '3.4 MB', tone: 'teal', img: 'assets/images/roles/er_nurse_triage.jpg', drive: '' },
+    who: 'พยาบาลคัดกรอง', title: 'คู่มือพยาบาลคัดกรอง', sub: 'Triage · ฉบับภาพประกอบ', pages: 31, size: '3.4 MB', tone: 'teal', img: 'assets/images/roles/er_nurse_triage.jpg', drive: 'https://drive.google.com/uc?export=download&id=1ZN7rOgpGyP13le4vNGWXfumyLNqv7U22' },
   { id: 'doctor', file: 'assets/docs/manual-er-doctor.pdf', name: 'คู่มือแพทย์ห้องฉุกเฉิน_ER_ฉบับภาพประกอบ.pdf', roles: ['er_doctor'], chapters: ['doctor'],
-    who: 'แพทย์ ER', title: 'คู่มือแพทย์ห้องฉุกเฉิน', sub: 'ER Doctor · ฉบับภาพประกอบ', pages: 28, size: '3.5 MB', tone: 'blue', img: 'assets/images/roles/er_doctor.png', drive: '' },
+    who: 'แพทย์ ER', title: 'คู่มือแพทย์ห้องฉุกเฉิน', sub: 'ER Doctor · ฉบับภาพประกอบ', pages: 28, size: '3.5 MB', tone: 'blue', img: 'assets/images/roles/er_doctor.png', drive: 'https://drive.google.com/uc?export=download&id=1n3NYvR70_u1kW-5-akR8ie_wBx5aD0o_' },
   { id: 'er-nurse', file: 'assets/docs/manual-er-nurse.pdf', name: 'คู่มือพยาบาลห้องฉุกเฉิน_ER_ฉบับภาพประกอบ.pdf', roles: ['er_nurse'], chapters: ['er-nurse'],
-    who: 'พยาบาล ER', title: 'คู่มือพยาบาลห้องฉุกเฉิน', sub: 'ER Nurse · ฉบับภาพประกอบ', pages: 32, size: '4.1 MB', tone: 'cyan', img: 'assets/images/roles/er_nurse.png', drive: '' },
+    who: 'พยาบาล ER', title: 'คู่มือพยาบาลห้องฉุกเฉิน', sub: 'ER Nurse · ฉบับภาพประกอบ', pages: 32, size: '4.1 MB', tone: 'cyan', img: 'assets/images/roles/er_nurse.png', drive: 'https://drive.google.com/uc?export=download&id=1QWdyRrW78pulaokbvZjzmwnM-9N0oWr4' },
   { id: 'admin', file: 'assets/docs/manual-admin-standing-order.pdf', name: 'คู่มือผู้ดูแลระบบ_ตั้งค่า_Standing_Order_ด้วยการอ่าน_OCR.pdf', roles: [], chapters: [],
-    who: 'ผู้ดูแลระบบ', title: 'คู่มือผู้ดูแลระบบ', sub: 'ตั้งค่า Standing Order ด้วย OCR', pages: 11, size: '1.1 MB', tone: 'violet', img: '', drive: '' },
+    who: 'ผู้ดูแลระบบ', title: 'คู่มือผู้ดูแลระบบ', sub: 'ตั้งค่า Standing Order ด้วย OCR', pages: 11, size: '1.1 MB', tone: 'violet', img: '', drive: 'https://drive.google.com/uc?export=download&id=1QkwjL_uTRFEasW8AuKd48aDL5iT5pOir' },
 ];
 /** โฟลเดอร์รวมคู่มือบน Google Drive (QR หลักบนหน้าแรก) */
 Manual.DOCS_FOLDER = 'https://drive.google.com/drive/folders/13dc9On9xgXDE_Jv_l6woKfzIJRQaA7Ue?usp=sharing';

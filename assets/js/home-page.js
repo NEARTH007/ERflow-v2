@@ -456,7 +456,7 @@
           <a class="dl-btn ghost" href="${esc(d.file)}" target="_blank" rel="noopener">เปิดอ่าน</a>
           ${perFileQr ? `<button class="dl-btn icon" type="button" data-qr aria-expanded="false" aria-label="QR สำหรับ${esc(d.title)}" title="QR ของเล่มนี้">${ICON_QR}</button>` : ''}
         </div>
-        ${perFileQr ? `<div class="dl-pop" hidden><div class="dl-qr"></div><p>${viaFolder ? 'สแกนเปิดโฟลเดอร์คู่มือ แล้วแตะเล่มนี้' : 'สแกนเพื่อเปิดเล่มนี้'}<b>${esc(d.title)}</b></p><button class="dl-pop-x" type="button" data-qr-close aria-label="ปิด QR">✕</button></div>` : ''}
+        ${perFileQr ? `<div class="dl-pop" hidden><div class="dl-qr"></div><p>${viaFolder ? 'สแกนเปิดโฟลเดอร์คู่มือ แล้วแตะเล่มนี้' : 'สแกนเพื่อดาวน์โหลดเล่มนี้'}<b>${esc(d.title)}</b></p><button class="dl-pop-x" type="button" data-qr-close aria-label="ปิด QR">✕</button></div>` : ''}
       </article>`; }).join('');
     $('#dlCount').textContent = docs.length;
     const link = $('#dlDriveLink'), box = $('#dlDriveQr');
