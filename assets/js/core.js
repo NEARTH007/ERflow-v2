@@ -137,13 +137,14 @@ window.Manual = window.Manual || {};
       <div class="role-pick" role="group" aria-label="แสดงสำหรับบทบาท"><span class="rp-label">แสดงสำหรับ</span>
         <div class="rp-main">${M.ROLES.filter(r => !r.parent).map(r => `<button type="button" class="rp-btn" data-role="${r.id}" aria-pressed="false">${r.id === 'all' ? '<span class="rp-av rp-all"><img src="assets/images/roles/er_nurse.png" alt=""><img src="assets/images/roles/er_doctor.png" alt=""></span>' : `<span class="rp-av"><img src="${M.ROLE_IMG[r.id] || `assets/images/roles/${r.id}.png`}" alt=""></span>`}<span>${esc(r.short || r.name)}</span></button>`).join('')}</div>
       </div>
-      <div class="nav-prog"><div class="np-row"><span>เนื้อหาพร้อมใช้</span><b>${(M.READY || []).length}/${M.CHAPTERS.length} บท</b></div><span class="np-bar"><i style="width:${Math.round((M.READY || []).length / M.CHAPTERS.length * 100)}%"></i></span></div>
+      ${(M.READY || []).length < M.CHAPTERS.length ? `<div class="nav-prog"><div class="np-row"><span>เนื้อหาพร้อมใช้</span><b>${(M.READY || []).length}/${M.CHAPTERS.length} บท</b></div><span class="np-bar"><i style="width:${Math.round((M.READY || []).length / M.CHAPTERS.length * 100)}%"></i></span></div>` : ''}
       <div class="nav-count" id="navCount" aria-live="polite"></div>
       <nav id="nav" aria-label="บทในคู่มือ">${M.GROUPS.map((g, gi) => {
         const items = M.CHAPTERS.filter(c => c.group === g.id);
         if (!items.length) return '';
-        return `<div class="nav-group" data-group="${g.id}"><button class="ng-head g${gi % 7}" type="button" aria-expanded="true"><span class="ng-ic" aria-hidden="true">${M.GROUP_ICON[g.id] || '＋'}</span><span class="ng-t">${esc(g.title)}</span><span class="ng-n">${items.length}</span><span class="ng-chev" aria-hidden="true"></span></button><ul>${items.map(c =>
-          `<li data-roles="${c.roles.join(' ')}" class="${(M.READY || []).includes(c.id) ? 'is-ready' : 'is-draft'}"><a href="${chapterUrl(c.id)}" ${c.id === currentId ? 'aria-current="page"' : ''}><span class="nv-dot" aria-hidden="true"></span><span class="nv-t">${esc(c.title)}</span>${(M.READY || []).includes(c.id) ? '' : '<span class="nv-soon">เร็ว ๆ นี้</span>'}</a></li>`).join('')}</ul></div>`;
+        const [phase, name] = g.title.split(' · ');
+        return `<div class="nav-group" data-group="${g.id}"><button class="ng-head g${gi % 7}" type="button" aria-expanded="true" aria-label="${esc(g.title)}"><span class="ng-idx" aria-hidden="true">${String(gi + 1).padStart(2, '0')}</span><span class="ng-t"><small>${esc(phase)}</small><span>${esc(name || phase).replace(/(\S+\/\S+)/g, '<span class="nw">$1</span>')}</span></span><span class="ng-chev" aria-hidden="true"></span></button><ul>${items.map(c =>
+          `<li data-roles="${c.roles.join(' ')}" class="${(M.READY || []).includes(c.id) ? 'is-ready' : 'is-draft'}"><a href="${chapterUrl(c.id)}" ${c.id === currentId ? 'aria-current="page"' : ''}><span class="nv-num" title="บทที่ ${c.num}">${c.num}</span><span class="nv-t">${esc(c.title)}</span>${(M.READY || []).includes(c.id) ? '' : '<span class="nv-soon">เร็ว ๆ นี้</span>'}</a></li>`).join('')}</ul></div>`;
       }).join('')}</nav>`;
     $$('.role-pick [data-role]').forEach(b => b.addEventListener('click', () => {
       const r = b.dataset.role;
@@ -180,7 +181,7 @@ window.Manual = window.Manual || {};
         li.classList.toggle('for-you', Role.mine(roles));
       });
       $$('.nav-group').forEach(g => g.hidden = !$$('li', g).some(li => !li.hidden));
-      $('#navCount').textContent = role === 'all' ? `ทั้งหมด ${lis.length} บท` : `แสดง ${shown} จาก ${lis.length} บทสำหรับบทบาทนี้`;
+      $('#navCount').textContent = role === 'all' ? `บทในคู่มือ · ${lis.length} บท` : `บทสำหรับบทบาทนี้ · ${shown} จาก ${lis.length}`;
     });
 
     // ค้นหา
